@@ -4,8 +4,8 @@ import {
   getResourceDetails,
 } from "@/api/resource";
 import { isEmpty } from "@/utils";
+import { Form, Input } from "antd";
 import FolderSelect from "./FolderSelect";
-import { Form, Input, message } from "antd";
 import { Modal } from "@/components/Layout";
 import { FormHideKey } from "@/components/Form";
 import { useCallback, useEffect, useState } from "react";

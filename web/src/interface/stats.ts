@@ -53,7 +53,7 @@ export namespace TypeStats {
    * @name ResRecently 最近上传资源
    */
   export interface ResRecently
-    extends Pick<TypeResource.DTO, "id" | "fullName" | "type" | "path"> {}
+    extends Pick<TypeResource.DTO, "id" | "fullName" | "type"> {}
 
   /**
    * @name ResFavorite 收藏数排行

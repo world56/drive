@@ -1,0 +1,5 @@
+Name: auth.mq
+
+PostgresDSN: "${POSTGRES_DSN}"
+RedisUrl: "${REDIS_URL}"
+RabbitMqUrl: "${RABBITMQ_URL}"

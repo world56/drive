@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"asset/mq/internal/config"
-	"asset/mq/internal/model"
 
 	"common/databases"
 	"common/idgen"
@@ -32,7 +31,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	logx.Must(err)
 	logx.Must(idgen.HoldSnowflake(context.Background(), redis))
 
-	db, err := databases.InitPostgresSQL(c.PostgresDSN, &model.Resource{})
+	db, err := databases.InitPostgresSQL(c.PostgresDSN)
 	logx.Must(err)
 
 	mq, err := rabbitmq.Open(c.RabbitMqUrl, "asset-mq", []rabbitmq.Binding{

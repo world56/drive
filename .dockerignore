@@ -1,0 +1,8 @@
+.git
+.env
+**/.env
+**/tmp
+**/*.log
+web/node_modules
+web/dist
+service/**/tmp

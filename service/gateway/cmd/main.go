@@ -4,6 +4,7 @@ import (
 	"flag"
 	"log"
 
+	"common/envfile"
 	"gateway/internal/app"
 	"gateway/internal/config"
 
@@ -16,7 +17,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
 	a, err := app.New(c)
 	if err != nil {

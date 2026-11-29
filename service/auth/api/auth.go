@@ -10,6 +10,7 @@ import (
 	"auth/api/internal/config"
 	"auth/api/internal/handler"
 	"auth/api/internal/svc"
+	"common/envfile"
 	middlewarecommon "common/middleware"
 
 	"github.com/zeromicro/go-zero/core/conf"
@@ -22,7 +23,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
 	server := rest.MustNewServer(c.RestConf)
 	server.Use(middlewarecommon.NewUserAgentMiddleware().Handler)

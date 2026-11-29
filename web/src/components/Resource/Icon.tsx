@@ -1,5 +1,3 @@
-import { isEmpty } from "@/utils";
-
 import ICON_DOC from "@/assets/file_doc.svg";
 import ICON_IMG from "@/assets/file_img.svg";
 import ICON_PDF from "@/assets/file_pdf.svg";
@@ -14,7 +12,6 @@ import ICON_VIDEO from "@/assets/file_video.svg";
 import ICON_PACKAGE from "@/assets/file_package.svg";
 
 import { ENUM_RESOURCE } from "@/enum/resource";
-import { ICON_THRESHOLD, RESOURCE_PREVIEW_PREFIX } from "@/config/resource";
 
 import type { TypeResource } from "@/interface/resource";
 
@@ -135,8 +132,10 @@ export function getFileSuffixIcon(type?: string) {
 }
 
 interface TypeResourceIconProps
-  extends Pick<TypeResource.DTO, "type" | "suffix" | "path">,
+  extends Pick<TypeResource.DTO, "type" | "suffix">,
   Partial<Record<"width" | "height", number | string>> {
+  /** @param path 图片缩略图地址，由调用方拼好 */
+  path?: string;
   style?: React.CSSProperties;
   className?: string;
 }
@@ -144,12 +143,10 @@ interface TypeResourceIconProps
 /**
  * @name getResourceIcon 获取文件图标
  */
-function getResourceIcon<
-  T extends TypeResourceIconProps = TypeResourceIconProps,
->({ path, type, suffix }: T) {
+function getResourceIcon({ path, type, suffix }: TypeResourceIconProps) {
   if (type === ENUM_RESOURCE.TYPE.FOLDER) {
     return ICON_FOLDER;
-  } else if (type === ENUM_RESOURCE.TYPE.IMAGE) {
+  } else if (type === ENUM_RESOURCE.TYPE.IMAGE && path) {
     return path;
   } else {
     return getFileSuffixIcon(suffix);

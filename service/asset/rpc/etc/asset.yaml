@@ -1,0 +1,16 @@
+Name: asset.rpc
+ListenOn: 0.0.0.0:2021
+
+PostgresDSN: "${POSTGRES_DSN}"
+RedisUrl: "${REDIS_URL}"
+RabbitMqUrl: "${RABBITMQ_URL}"
+
+AuthRpc:
+  Endpoints:
+    - 127.0.0.1:2011
+  NonBlock: true
+
+StatsRpc:
+  Endpoints:
+    - 127.0.0.1:2031
+  NonBlock: true

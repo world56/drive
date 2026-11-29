@@ -4,6 +4,7 @@ import (
 	"auth/mq/internal/config"
 	"auth/mq/internal/listen"
 	"auth/mq/internal/svc"
+	"common/envfile"
 	"context"
 	"flag"
 	"log"
@@ -17,7 +18,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 	svcCtx := svc.NewServiceContext(c)
 
 	if err := listen.Start(context.Background(), svcCtx); err != nil {

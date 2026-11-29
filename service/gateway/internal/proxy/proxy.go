@@ -41,37 +41,34 @@ func New(route config.Route, tr http.RoundTripper) (http.Handler, error) {
 
 	prefix := strings.TrimSuffix(route.Prefix, "/")
 
-	rp := httputil.NewSingleHostReverseProxy(target)
-	rp.Transport = &wrapTransport{base: tr, addr: target.Host}
-	rp.FlushInterval = 100 * time.Millisecond
-
-	rp.ErrorHandler = func(w http.ResponseWriter, r *http.Request, err error) {
-		if u := middleware.UpstreamFrom(r.Context()); u != nil {
-			u.Addr = target.Host
-			u.Status = 503
-		}
-		writeJSON(w, 503, err.Error())
-	}
-
-	rp.Director = func(req *http.Request) {
-		req.URL.Scheme = target.Scheme
-		req.URL.Host = target.Host
-		req.Host = target.Host
-
-		if cookie, err := req.Cookie("Authorization"); err == nil && cookie.Value != "" {
-			req.Header.Set("Authorization", cookie.Value)
-		}
-
-		path := req.URL.Path
-		if path == prefix || strings.HasPrefix(path, prefix+"/") {
-			path = strings.TrimPrefix(path, prefix)
-			if path == "" {
-				path = "/"
+	rp := &httputil.ReverseProxy{
+		Transport:     &wrapTransport{base: tr, addr: target.Host},
+		FlushInterval: 100 * time.Millisecond,
+		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
+			if u := middleware.UpstreamFrom(r.Context()); u != nil {
+				u.Addr = target.Host
+				u.Status = 503
 			}
-			req.URL.Path = path
-		}
+			writeJSON(w, 503, err.Error())
+		},
+		Rewrite: func(pr *httputil.ProxyRequest) {
+			pr.SetURL(target)
+			pr.SetXForwarded()
 
-		req.RequestURI = ""
+			if cookie, err := pr.In.Cookie("Authorization"); err == nil && cookie.Value != "" {
+				pr.Out.Header.Set("Authorization", cookie.Value)
+			}
+
+			p := pr.Out.URL.Path
+			if p == prefix || strings.HasPrefix(p, prefix+"/") {
+				p = strings.TrimPrefix(p, prefix)
+				if p == "" {
+					p = "/"
+				}
+				pr.Out.URL.Path = p
+				pr.Out.URL.RawPath = ""
+			}
+		},
 	}
 
 	return rp, nil

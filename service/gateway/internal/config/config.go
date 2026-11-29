@@ -20,7 +20,6 @@ type Config struct {
 	Name      string
 	Host      string
 	Port      int
-	Mode      string
 	RedisUrl  string
 	JwtSecret string
 	Upstream  Upstream
@@ -28,15 +27,6 @@ type Config struct {
 
 func (c Config) Addr() string {
 	return c.Host + ":" + strconv.Itoa(c.Port)
-}
-
-func (c Config) IsLocal() bool {
-	switch c.Mode {
-	case "", "local", "dev", "development", "test":
-		return true
-	default:
-		return false
-	}
 }
 
 func (c Config) Routes() []Route {

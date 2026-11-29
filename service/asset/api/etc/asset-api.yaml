@@ -1,0 +1,8 @@
+Name: asset.api
+Host: 0.0.0.0
+Port: 2002
+
+AssetRpc:
+  Endpoints:
+    - 127.0.0.1:2021
+  NonBlock: true

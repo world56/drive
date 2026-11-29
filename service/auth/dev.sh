@@ -10,6 +10,15 @@ if ! command -v air >/dev/null 2>&1; then
   exit 1
 fi
 
+ENV_FILE="$(cd "$ROOT/../.." && pwd)/.env"
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "未找到 $ENV_FILE，请从 .env.example 复制并填写"
+  exit 1
+fi
+set -a
+source "$ENV_FILE"
+set +a
+
 cleanup() {
   echo ""
   echo "正在停止 api / rpc / mq ..."

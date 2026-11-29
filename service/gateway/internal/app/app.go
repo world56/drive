@@ -23,7 +23,7 @@ func New(cfg config.Config) (*App, error) {
 		Config: cfg,
 	}
 
-	a.log = middleware.NewLogger(a.Config.IsLocal())
+	a.log = middleware.NewLogger()
 	slog.SetDefault(a.log)
 
 	var err error

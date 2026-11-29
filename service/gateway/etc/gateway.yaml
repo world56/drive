@@ -1,0 +1,12 @@
+Name: gateway
+Host: 0.0.0.0
+Port: 2000
+
+RedisUrl: "${REDIS_URL}"
+JwtSecret: "${JWT_SECRET}"
+
+Upstream:
+  Auth: http://127.0.0.1:2001
+  Asset: http://127.0.0.1:2002
+  Stats: http://127.0.0.1:2003
+  Storage: http://127.0.0.1:2004

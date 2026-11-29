@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 
+	"common/envfile"
 	"stats/rpc/internal/config"
 	statsserver "stats/rpc/internal/server/stats"
 	"stats/rpc/internal/svc"
@@ -22,7 +23,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 	ctx := svc.NewServiceContext(c)
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {

@@ -6,6 +6,12 @@ import (
 	"gateway/internal/proxy"
 	"log/slog"
 	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 	chimw "github.com/go-chi/chi/v5/middleware"
@@ -25,7 +31,7 @@ func (a *App) buildHandler() (http.Handler, error) {
 	r.Use(middleware.RequestID)
 	r.Use(chimw.ClientIPFromRemoteAddr)
 	r.Use(chimw.Recoverer)
-	r.Use(middleware.AccessLog(!a.Config.IsLocal()))
+	r.Use(middleware.AccessLog)
 	r.Use(cors.Handler(cors.Options{
 		AllowedOrigins:   []string{"*"},
 		AllowCredentials: true,
@@ -52,5 +58,67 @@ func (a *App) buildHandler() (http.Handler, error) {
 		slog.Info("route", "prefix", route.Prefix, "upstream", route.Upstream)
 	}
 
+	if err := mountPreview(r, a.Config.Upstream.Asset, tr); err != nil {
+		return nil, err
+	}
+	mountWeb(r, webRoot())
+
 	return r, nil
+}
+
+func webRoot() string {
+	if dir := os.Getenv("WEB_ROOT"); dir != "" {
+		return dir
+	}
+	return "/app/web"
+}
+
+func mountPreview(r chi.Router, upstream string, tr http.RoundTripper) error {
+	if upstream == "" {
+		return nil
+	}
+	target, err := url.Parse(upstream)
+	if err != nil {
+		return err
+	}
+
+	rp := &httputil.ReverseProxy{
+		Transport: tr,
+		Rewrite: func(pr *httputil.ProxyRequest) {
+			pr.SetURL(target)
+			pr.SetXForwarded()
+			rest := strings.TrimPrefix(pr.Out.URL.Path, "/static")
+			if rest == "" {
+				rest = "/"
+			}
+			pr.Out.URL.Path = "/resource" + rest
+			pr.Out.URL.RawPath = ""
+		},
+	}
+	r.Handle("/static", rp)
+	r.Handle("/static/*", rp)
+	return nil
+}
+
+func mountWeb(r chi.Router, dir string) {
+	info, err := os.Stat(dir)
+	if err != nil || !info.IsDir() {
+		return
+	}
+
+	files := http.FileServer(http.Dir(dir))
+	r.NotFound(func(w http.ResponseWriter, req *http.Request) {
+		if req.URL.Path == "/api" || strings.HasPrefix(req.URL.Path, "/api/") {
+			http.NotFound(w, req)
+			return
+		}
+
+		rel := strings.TrimPrefix(path.Clean("/"+req.URL.Path), "/")
+		full := filepath.Join(dir, filepath.FromSlash(rel))
+		if fi, statErr := os.Stat(full); statErr == nil && !fi.IsDir() {
+			files.ServeHTTP(w, req)
+			return
+		}
+		http.ServeFile(w, req, filepath.Join(dir, "index.html"))
+	})
 }

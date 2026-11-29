@@ -7,6 +7,7 @@ import (
 	resourceServer "asset/rpc/internal/server/resource"
 	"asset/rpc/internal/svc"
 	"asset/rpc/pb"
+	"common/envfile"
 	interceptorcommon "common/interceptor/server"
 	"flag"
 	"fmt"
@@ -24,7 +25,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 	ctx := svc.NewServiceContext(c)
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {

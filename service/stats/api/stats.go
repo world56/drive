@@ -7,6 +7,7 @@ import (
 	"flag"
 	"fmt"
 
+	"common/envfile"
 	"stats/api/internal/config"
 	"stats/api/internal/handler"
 	"stats/api/internal/svc"
@@ -21,7 +22,8 @@ func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	envfile.Load()
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
 	server := rest.MustNewServer(c.RestConf)
 	defer server.Stop()

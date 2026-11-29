@@ -1,0 +1,23 @@
+Name: storage.api
+Host: 0.0.0.0
+Port: 2004
+MaxBytes: 5308416
+Timeout: 60000
+
+RedisUrl: "${REDIS_URL}"
+RabbitMqUrl: "${RABBITMQ_URL}"
+
+AssetRpc:
+  Endpoints:
+    - 127.0.0.1:2021
+  NonBlock: true
+
+StorageRpc:
+  Endpoints:
+    - 127.0.0.1:8081
+  NonBlock: true
+
+MINIO_ADDR: "${MINIO_ADDR}"
+MINIO_BUCKET: drive
+MINIO_ACCESS_KEY: "${MINIO_ACCESS_KEY}"
+MINIO_ACCESS_SECRET: "${MINIO_ACCESS_SECRET}"

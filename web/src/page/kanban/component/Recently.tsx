@@ -8,7 +8,7 @@ import { DB_PRIMARY_KEY } from "@/config/db";
 import { CONSTANT_RESOURCE } from "@/constant/resource";
 
 import type { TableProps } from "antd";
-import type { TypeRecycle } from "@/interface/recycle";
+import type { TypeResource } from "@/interface/resource";
 
 const columns: TableProps["columns"] = [
   {
@@ -20,7 +20,7 @@ const columns: TableProps["columns"] = [
     title: "资源类型",
     dataIndex: "type",
     align: "center",
-    render: (type: TypeRecycle.DTO["resource"]["type"]) =>
+    render: (type: TypeResource.DTO["type"]) =>
       CONSTANT_RESOURCE.TYPE.OBJ[type]?.name,
   },
 ];

@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { useRequest } from "ahooks";
 import Container from "./Container";
 import { encryption } from "@/utils";
+import { Button, Form, Input } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useStore, useActions } from "@/hooks";
-import { Button, Checkbox, Form, Input } from "antd";
 import { getSuperStatus, register } from "@/api/auth";
 
 import { FORM_ACCOUNT_RULES, FORM_PASSWORD_RULES } from "@/config/antd";
