@@ -1,0 +1,149 @@
+.pdf
+  height: 100%
+
+.viewer
+  display: flex
+  height: calc(100% - 38px)
+  margin-top: 38px
+  background: #3c3c3c
+  color: rgba(255, 255, 255, 0.85)
+
+.status
+  margin: auto
+  font-size: 14px
+
+.side
+  width: 180px
+  flex: none
+  min-height: 0
+  background: #2b2b2b
+
+.thumb
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  gap: 14px
+  height: calc(100% - 8px)
+  margin: 4px 12px
+  border-radius: 4px
+  cursor: pointer
+
+  span
+    margin-top: 4px
+    font-size: 12px
+    line-height: 1
+
+  :global(.react-pdf__Thumbnail)
+    line-height: 0
+
+  :global(canvas)
+    display: block
+    opacity: 0.5
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25)
+
+.active
+  :global(canvas)
+    opacity: 1
+    box-shadow: 0 0 0 6px #8ab4f8
+
+.main
+  flex: 1
+  min-width: 0
+  min-height: 0
+  display: flex
+  flex-direction: column
+
+.stage
+  flex: 1
+  min-height: 0
+  overflow: hidden
+
+.sheet
+  display: flex
+  justify-content: center
+  align-items: flex-start
+
+.bar
+  position: relative
+  z-index: 2
+  height: 40px
+  flex: none
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 16px
+  background: #2b2b2b
+
+.action
+  box-sizing: border-box
+  width: 28px
+  height: 28px
+  margin: 0
+  padding: 0
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  border-radius: 4px
+  color: #fff
+  font-size: 16px
+  cursor: pointer
+  user-select: none
+  transition: background-color 0.15s ease
+
+  &:hover
+    background: rgba(255, 255, 255, 0.12)
+
+  img
+    width: 18px
+    height: 18px
+    -webkit-user-drag: none
+
+  :global(.anticon)
+    display: block
+    line-height: 0
+
+.page
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  font-size: 13px
+  color: rgba(255, 255, 255, 0.85)
+
+  input
+    box-sizing: border-box
+    width: 36px
+    height: 24px
+    margin: 0
+    padding: 0 4px
+    border: 1px solid rgba(255, 255, 255, 0.25)
+    border-radius: 2px
+    outline: none
+    text-align: center
+    font-size: 13px
+    line-height: 22px
+    color: #fff
+    background: rgba(0, 0, 0, 0.28)
+    appearance: textfield
+
+    &:focus
+      border-color: rgba(255, 255, 255, 0.55)
+
+    &:disabled
+      opacity: 0.45
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button
+      appearance: none
+
+  span
+    line-height: 24px
+    white-space: nowrap
+
+.disabled
+  opacity: 0.35
+  cursor: default
+  pointer-events: none
+
+  &:hover
+    background: transparent

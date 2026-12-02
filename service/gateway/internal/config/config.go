@@ -10,10 +10,12 @@ type Route struct {
 }
 
 type Upstream struct {
-	Auth    string
-	Asset   string
-	Stats   string
-	Storage string
+	Auth        string
+	Asset       string
+	Stats       string
+	Storage     string
+	Preview     string
+	PreviewFile string
 }
 
 type Config struct {

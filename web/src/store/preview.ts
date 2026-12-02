@@ -4,13 +4,14 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import type { TypeResource } from "@/interface/resource";
 
 type TypePreviews<T extends TypeResource.DTO = TypeResource.DTO> = Record<
-  "videos" | "audios" | "images" | "documents",
+  "videos" | "audios" | "images" | "documents" | "pdfs",
   {
     [i in string]?: T;
   }
 >;
 
 export const DEFAULT_PREVIEW: TypePreviews = {
+  pdfs: {},
   videos: {},
   audios: {},
   images: {},

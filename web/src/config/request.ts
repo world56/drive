@@ -34,3 +34,8 @@ export const API_PROXY_STATS_URL = `/api/stats/`;
  * @name API_PROXY_STORAGE_URL 存储服务
  */
 export const API_PROXY_STORAGE_URL = `/api/storage/`;
+
+/**
+ * @name API_PROXY_PREVIEW_URL 文件预览
+ */
+export const API_PROXY_PREVIEW_URL = `/api/preview/`;

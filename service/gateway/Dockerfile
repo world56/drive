@@ -42,10 +42,10 @@ ENV TZ=Asia/Shanghai \
 COPY --from=builder --chown=app:app /out/gateway /app/gateway
 COPY --chown=app:app service/gateway/etc/gateway.yaml /app/etc/gateway.yaml
 RUN sed -i \
-        -e 's#http://127.0.0.1:2001#http://auth:2001#' \
-        -e 's#http://127.0.0.1:2002#http://asset:2002#' \
-        -e 's#http://127.0.0.1:2003#http://stats:2003#' \
-        -e 's#http://127.0.0.1:2004#http://storage:2004#' \
+        -e 's#Auth: http://127.0.0.1:2001#Auth: http://auth:2001#' \
+        -e 's#Asset: http://127.0.0.1:2002#Asset: http://asset:2002#' \
+        -e 's#Stats: http://127.0.0.1:2003#Stats: http://stats:2003#' \
+        -e 's#Storage: http://127.0.0.1:2004#Storage: http://storage:2004#' \
         /app/etc/gateway.yaml
 COPY --from=web --chown=app:app /web/dist /app/web
 

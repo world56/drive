@@ -10,3 +10,6 @@ Upstream:
   Asset: http://127.0.0.1:2002
   Stats: http://127.0.0.1:2003
   Storage: http://127.0.0.1:2004
+  Preview: "${KKFILEVIEW_URL}"
+  # kkFileView 回源拉原文件的地址，必须是 kkFileView 容器能解析的 HTTP 地址
+  PreviewFile: "${KKFILEVIEW_FILE_URL}"

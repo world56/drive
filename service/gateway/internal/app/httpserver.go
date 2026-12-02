@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"gateway/internal/config"
 	"gateway/internal/middleware"
 	"gateway/internal/proxy"
 	"log/slog"
@@ -61,6 +62,9 @@ func (a *App) buildHandler() (http.Handler, error) {
 	if err := mountPreview(r, a.Config.Upstream.Asset, tr); err != nil {
 		return nil, err
 	}
+	if err := mountFilePreview(r, auth, a.Config.Upstream, tr); err != nil {
+		return nil, err
+	}
 	mountWeb(r, webRoot())
 
 	return r, nil
@@ -71,6 +75,27 @@ func webRoot() string {
 		return dir
 	}
 	return "/app/web"
+}
+
+func mountFilePreview(r chi.Router, auth *middleware.Auth, up config.Upstream, tr http.RoundTripper) error {
+	if up.Preview == "" {
+		return nil
+	}
+
+	fileBase := up.PreviewFile
+	if fileBase == "" {
+		fileBase = up.Storage
+	}
+
+	h, err := proxy.NewFilePreview(up.Preview, fileBase, tr)
+	if err != nil {
+		return err
+	}
+	h = auth.Handle(nil)(h)
+	r.Handle("/api/preview", h)
+	r.Handle("/api/preview/*", h)
+	slog.Info("route", "prefix", "/api/preview", "upstream", up.Preview)
+	return nil
 }
 
 func mountPreview(r chi.Router, upstream string, tr http.RoundTripper) error {

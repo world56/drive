@@ -1,10 +1,29 @@
 import path from "path";
-import { defineConfig } from "vite";
+import { createRequire } from "node:module";
+import { defineConfig, normalizePath } from "vite";
 import react from "@vitejs/plugin-react";
+import { viteStaticCopy } from "vite-plugin-static-copy";
+
+const require = createRequire(import.meta.url);
+const pdfjsDistPath = path.dirname(require.resolve("pdfjs-dist/package.json"));
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: normalizePath(path.join(pdfjsDistPath, "cmaps", "*")),
+          dest: "cmaps",
+        },
+        {
+          src: normalizePath(path.join(pdfjsDistPath, "standard_fonts", "*")),
+          dest: "standard_fonts",
+        },
+      ],
+    }),
+  ],
   server: {
     port: 8001,
     proxy: {
