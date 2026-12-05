@@ -1,4 +1,4 @@
-@import '@/index.sass'
+@use '@/index.sass' as *
 
 .folder
   font-size: 15px
@@ -7,7 +7,7 @@
   position: relative
   user-select: none
   border-right: 1px solid #f1f2f4
-  @extend .loading
+  @include loading
 
   .darg
     top: 0

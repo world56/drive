@@ -19,8 +19,6 @@
     "echarts-wordcloud": "^2.1.0",
     "filesize": "^11.0.35",
     "js-cookie": "^3.0.8",
-    "jsencrypt": "^3.5.4",
-    "md5": "^2.3.0",
     "media-chrome": "^4.19.5",
     "nanoid": "^6.0.2",
     "react": "^19.3.1",
@@ -38,7 +36,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/js-cookie": "^3.0.6",
-    "@types/md5": "^2.3.6",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
