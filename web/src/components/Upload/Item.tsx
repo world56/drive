@@ -6,7 +6,6 @@ import {
   LoadingOutlined,
   CaretRightOutlined,
 } from "@ant-design/icons";
-import { memo } from "react";
 import styles from "./index.module.sass";
 import { getFileSuffixIcon } from "@/components/Resource/Icon";
 
@@ -15,19 +14,22 @@ import { ENUM_RESOURCE } from "@/enum/resource";
 import { CONSTANT_RESOURCE } from "@/constant/resource";
 
 import type { TypeUploadStatus } from "./utils";
-import type { ListChildComponentProps } from "react-window";
+import type { RowComponentProps } from "react-window";
 
-type TypeItemProps<T = TypeUploadStatus> = Array<T[keyof T]>;
+type TypeItemProps = {
+  items: Array<TypeUploadStatus[keyof TypeUploadStatus]>;
+};
 
 /**
  * @name Item 资源状态
  */
-const Item: React.FC<ListChildComponentProps<TypeItemProps>> = ({
-  data,
+const Item = ({
+  items,
   index,
   style,
-}) => {
-  const { id, status, suffix, name, progress, size, opening } = data[index];
+  ariaAttributes,
+}: RowComponentProps<TypeItemProps>) => {
+  const { id, status, suffix, name, progress, size, opening } = items[index];
 
   const STATUS = CONSTANT_RESOURCE.STATUS.OBJ[status];
 
@@ -53,7 +55,7 @@ const Item: React.FC<ListChildComponentProps<TypeItemProps>> = ({
   };
 
   return (
-    <div className={styles.item} style={style}>
+    <div className={styles.item} style={style} {...ariaAttributes}>
       <img src={getFileSuffixIcon(suffix)} alt="#" />
       <div>
         <p>{name}</p>
@@ -75,4 +77,4 @@ const Item: React.FC<ListChildComponentProps<TypeItemProps>> = ({
   );
 };
 
-export default memo(Item);
+export default Item;

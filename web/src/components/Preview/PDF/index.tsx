@@ -13,7 +13,7 @@ import Tools from "./Tools";
 import Container from "../Container";
 import { Document } from "react-pdf";
 import styles from "./index.module.sass";
-import { FixedSizeList, VariableSizeList } from "react-window";
+import { List, useDynamicRowHeight, useListRef } from "react-window";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { API_PROXY_STORAGE_URL } from "@/config/request";
@@ -21,7 +21,6 @@ import { API_PROXY_STORAGE_URL } from "@/config/request";
 import type { ThumbData } from "./Thumb";
 import type { SheetData } from "./Sheet";
 import type { TypeResource } from "@/interface/resource";
-import type { ListOnScrollProps } from "react-window";
 
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -32,9 +31,8 @@ import "react-pdf/dist/Page/AnnotationLayer.css";
 const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const sideRef = useRef<HTMLDivElement>(null);
-  const thumbsRef = useRef<FixedSizeList>(null);
-  const pagesRef = useRef<VariableSizeList>(null);
-  const heightsRef = useRef<number[]>([]);
+  const thumbsRef = useListRef(null);
+  const pagesRef = useListRef(null);
   const pageRef = useRef(1);
 
   const [numPages, setNumPages] = useState(0);
@@ -52,21 +50,28 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
   const pageWidth = Math.round(Math.max(240, layout.w - 48) * scale);
   const estimate = Math.round(pageWidth * Math.SQRT2) + PAGE_GAP;
 
+  const dynamicRowHeight = useDynamicRowHeight({
+    defaultRowHeight: estimate,
+    key: `${numPages}-${scale}`,
+  });
+
   const showPage = useCallback((next: number) => {
     pageRef.current = next;
     setPage(next);
-    pagesRef.current?.scrollToItem(Math.max(next - 1, 0), "start");
-  }, []);
+    pagesRef.current?.scrollToRow({
+      index: Math.max(next - 1, 0),
+      align: "start",
+    });
+  }, [pagesRef]);
 
   const onRender = useCallback(
     ({ pageNumber, height }: { pageNumber: number; height: number }) => {
       const i = pageNumber - 1;
       const next = Math.ceil(height) + PAGE_GAP;
-      if (Math.abs((heightsRef.current[i] || 0) - next) < 2) return;
-      heightsRef.current[i] = next;
-      pagesRef.current?.resetAfterIndex(i);
+      if (Math.abs((dynamicRowHeight.getRowHeight(i) || 0) - next) < 2) return;
+      dynamicRowHeight.setRowHeight(i, next);
     },
-    [],
+    [dynamicRowHeight],
   );
 
   const thumbs = useMemo<ThumbData>(
@@ -77,9 +82,26 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
     () => ({ width: pageWidth, onRender }),
     [pageWidth, onRender],
   );
-  const itemSize = useCallback(
-    (i: number) => heightsRef.current[i] || estimate,
-    [estimate],
+
+  const loadingUI = useMemo(
+    () => (
+      <>
+        <aside className={styles.side} />
+        <div className={styles.main}>
+          <div className={styles.stage}>
+            <p className={styles.status}>正在打开</p>
+          </div>
+          <Tools
+            page={1}
+            numPages={0}
+            scale={scale}
+            onPage={showPage}
+            onZoom={() => undefined}
+          />
+        </div>
+      </>
+    ),
+    [scale, showPage],
   );
 
   useEffect(() => {
@@ -93,6 +115,8 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
         h: Math.floor(stage.clientHeight),
         side: Math.floor(side.clientHeight),
       };
+      if (next.w <= 0 || next.h <= 0 || next.side <= 0) return;
+
       setLayout((prev) =>
         prev.w === next.w && prev.h === next.h && prev.side === next.side
           ? prev
@@ -108,37 +132,17 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
   }, [numPages]);
 
   useEffect(() => {
-    heightsRef.current = Array.from({ length: numPages }, () => estimate);
-    if (!numPages) return;
-    pagesRef.current?.resetAfterIndex(0);
-    pagesRef.current?.scrollToItem(pageRef.current - 1, "start");
-  }, [estimate, numPages]);
+    if (!numPages || layout.w <= 0) return;
+    pagesRef.current?.scrollToRow({
+      index: pageRef.current - 1,
+      align: "start",
+    });
+  }, [numPages, scale, layout.w, pagesRef]);
 
   useEffect(() => {
-    thumbsRef.current?.scrollToItem(page - 1, "smart");
-  }, [page]);
-
-  const onStageScroll = ({
-    scrollOffset,
-    scrollUpdateWasRequested,
-  }: ListOnScrollProps) => {
-    if (scrollUpdateWasRequested) return;
-
-    let top = 0;
-    let next = 1;
-    for (let i = 0; i < heightsRef.current.length; i++) {
-      const h = heightsRef.current[i] || estimate;
-      if (scrollOffset < top + h) {
-        next = i + 1;
-        break;
-      }
-      top += h;
-      next = i + 1;
-    }
-    if (next === pageRef.current) return;
-    pageRef.current = next;
-    setPage(next);
-  };
+    if (page < 1) return;
+    thumbsRef.current?.scrollToRow({ index: page - 1, align: "smart" });
+  }, [page, thumbsRef]);
 
   return (
     <Container
@@ -150,10 +154,11 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
       defaultHeight={Math.min(720, window.innerHeight * 0.8)}
     >
       <Document
-        className={styles.viewer}
         file={file}
         options={OPTIONS}
-        loading={<p className={styles.status}>正在打开</p>}
+        suspense={false}
+        loading={loadingUI}
+        className={styles.viewer}
         error={<p className={styles.status}>无法打开这份 PDF</p>}
         onLoadSuccess={(pdf) => {
           pageRef.current = 1;
@@ -164,34 +169,35 @@ const PDF: React.FC<{ data: TypeResource.DTO }> = ({ data }) => {
       >
         <aside className={styles.side} ref={sideRef}>
           {layout.side > 0 && (
-            <FixedSizeList
-              ref={thumbsRef}
-              height={layout.side}
-              width={SIDE_WIDTH}
-              itemCount={numPages}
-              itemSize={THUMB_ROW}
-              itemData={thumbs}
+            <List
+              listRef={thumbsRef}
+              style={{ height: layout.side, width: SIDE_WIDTH }}
+              rowCount={numPages}
+              rowHeight={THUMB_ROW}
+              rowComponent={Thumb}
+              rowProps={thumbs}
               overscanCount={4}
-            >
-              {Thumb}
-            </FixedSizeList>
+            />
           )}
         </aside>
         <div className={styles.main}>
           <div className={styles.stage} ref={stageRef}>
             {layout.w > 0 && layout.h > 0 && (
-              <VariableSizeList
-                ref={pagesRef}
-                height={layout.h}
-                width={layout.w}
-                itemCount={numPages}
-                itemSize={itemSize}
-                itemData={sheets}
+              <List
+                listRef={pagesRef}
+                style={{ height: layout.h, width: layout.w }}
+                rowCount={numPages}
+                rowHeight={dynamicRowHeight}
+                rowComponent={Sheet}
+                rowProps={sheets}
                 overscanCount={2}
-                onScroll={onStageScroll}
-              >
-                {Sheet}
-              </VariableSizeList>
+                onRowsRendered={(visibleRows) => {
+                  const next = visibleRows.startIndex + 1;
+                  if (next === pageRef.current) return;
+                  pageRef.current = next;
+                  setPage(next);
+                }}
+              />
             )}
           </div>
           <Tools

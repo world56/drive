@@ -11,7 +11,7 @@ export default function useEventListener<
   T = undefined,
   R extends EventListener = EventListener,
 >(eventName: string, callBack: (e: CustomEvent<T>) => void) {
-  const ref = useRef<typeof callBack>();
+  const ref = useRef<typeof callBack | undefined>(undefined);
 
   ref.current = callBack;
 

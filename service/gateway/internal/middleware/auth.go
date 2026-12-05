@@ -32,13 +32,15 @@ func (a *Auth) Handle(whitelist []string) func(http.Handler) http.Handler {
 
 			cookie, err := r.Cookie("Authorization")
 			if err != nil || cookie.Value == "" {
-				writeJSON(w, 403, "User not logged in")
+				clearAuthCookie(w)
+				writeJSON(w, 401, "User not logged in")
 				return
 			}
 
 			claims, err := utils.ParseJWT(cookie.Value, a.secret)
 			if err != nil {
-				writeJSON(w, 502, err.Error())
+				clearAuthCookie(w)
+				writeJSON(w, 401, "Invalid token")
 				return
 			}
 
@@ -49,6 +51,7 @@ func (a *Auth) Handle(whitelist []string) func(http.Handler) http.Handler {
 			}
 
 			if user["id"] == "" {
+				clearAuthCookie(w)
 				writeJSON(w, 401, "User login timeout")
 				return
 			}
@@ -58,6 +61,17 @@ func (a *Auth) Handle(whitelist []string) func(http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 		})
 	}
+}
+
+func clearAuthCookie(w http.ResponseWriter) {
+	http.SetCookie(w, &http.Cookie{
+		Name:     "Authorization",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: false,
+		SameSite: http.SameSiteLaxMode,
+	})
 }
 
 func writeJSON(w http.ResponseWriter, code int, msg string) {

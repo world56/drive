@@ -2,20 +2,26 @@ import { useStore } from "@/hooks";
 import styles from "./index.module.sass";
 import ResourceIcon from "../Resource/Icon";
 import { EnterOutlined } from "@ant-design/icons";
-// import { relativeTime, toTime } from "@/utils/format";
 
 import { API_PROXY_STORAGE_URL } from "@/config/request";
 
 import type { TypeResource } from "@/interface/resource";
-import type { ListChildComponentProps } from "react-window";
+import type { RowComponentProps } from "react-window";
 
-interface TypeItemProps extends ListChildComponentProps<TypeResource.DTO[]> { }
+type TypeItemProps = {
+  items: TypeResource.DTO[];
+};
 
 /**
  * @name Item 资源
  */
-const Item: React.FC<TypeItemProps> = ({ index, style, data }) => {
-  const row = data[index];
+const Item = ({
+  index,
+  style,
+  items,
+  ariaAttributes,
+}: RowComponentProps<TypeItemProps>) => {
+  const row = items[index];
   const { foldersObj } = useStore("resource");
   const paths = row.parentId ? foldersObj[row.parentId]?.paths : undefined;
 
@@ -28,8 +34,11 @@ const Item: React.FC<TypeItemProps> = ({ index, style, data }) => {
       data-parent-id={row.parentId}
       data-full-name={row.fullName}
       data-object-name={row.objectName}
+      {...ariaAttributes}
     >
-      <ResourceIcon width={40} {...row}
+      <ResourceIcon
+        width={40}
+        {...row}
         path={`${API_PROXY_STORAGE_URL}${row.objectName}`}
       />
       <div className={styles.detail}>

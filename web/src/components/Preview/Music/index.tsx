@@ -63,7 +63,7 @@ const Music: React.FC<TypeMusicProps> = ({ data }) => {
           />
           <MediaControlBar>
             <MediaPlayButton />
-            <MediaTimeDisplay showduration />
+            <MediaTimeDisplay showDuration />
             <MediaTimeRange />
             <MediaPlaybackRateButton />
             <MediaMuteButton />

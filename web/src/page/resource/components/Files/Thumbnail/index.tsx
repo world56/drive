@@ -1,9 +1,9 @@
 import File from "./File";
 import { useMemo } from "react";
+import { Grid } from "react-window";
 import { useDebounce } from "ahooks";
 import styles from "./index.module.sass";
 import EmptyPrompt from "../EmptyPrompt";
-import { FixedSizeGrid } from "react-window";
 import { useStore, useWindowSize } from "@/hooks";
 
 import { ENUM_RESOURCE } from "@/enum/resource";
@@ -51,24 +51,32 @@ const Thumbnail: React.FC<TypeThumbnailProps> = ({
     const length = data?.length || 0;
     const width = style.width - folderWidth - 95;
     const columnCount = Math.floor((width - 8) / 185);
-    const itemData: TypeResource.DTO[][] = [];
+    const rows: TypeResource.DTO[][] = [];
     for (let i = 0; i < length; i += columnCount) {
-      itemData.push((data || []).slice(i, i + columnCount));
+      rows.push((data || []).slice(i, i + columnCount));
     }
     return {
       width,
-      itemData,
+      rows,
       columnCount,
       rowHeight: 170,
       columnWidth: 185,
-      rowCount: itemData.length,
+      rowCount: rows.length,
       height: style.height - 118,
     };
   }, [style, folderWidth, data]);
 
   return length ? (
     <div className={styles.thumbnail} onDoubleClick={onDoubleClick}>
-      <FixedSizeGrid children={File} {...params} />
+      <Grid
+        cellComponent={File}
+        cellProps={{ rows: params.rows }}
+        columnCount={params.columnCount}
+        columnWidth={params.columnWidth}
+        rowCount={params.rowCount}
+        rowHeight={params.rowHeight}
+        style={{ width: params.width, height: params.height }}
+      />
     </div>
   ) : (
     <EmptyPrompt onMenu={onMenu} />

@@ -1,4 +1,5 @@
 import router from "@/router";
+import Cookies from "js-cookie";
 import { Dropdown } from "antd";
 import { logout } from "@/api/auth";
 import { memo, useState } from "react";
@@ -10,10 +11,10 @@ import { useActions, useStore } from "@/hooks";
 import { PoweroffOutlined, LockOutlined } from "@ant-design/icons";
 
 import ICON_LOGO from "@/assets/logo.svg";
+import { TOKEN_KEY } from "@/config/request";
 
 import type { TypeUser } from "@/interface/user";
-import type { MenuInfo } from "rc-menu/lib/interface";
-import type { ItemType } from "antd/es/menu/hooks/useItems";
+import type { MenuProps } from "antd";
 
 const Header = () => {
   const actions = useActions();
@@ -21,10 +22,11 @@ const Header = () => {
 
   const [editPwdUserId, setPwdUserId] = useState<TypeUser.ChangePWD["id"]>();
 
-  async function onClick(e: MenuInfo) {
+  const onClick: MenuProps["onClick"] = (e) => {
     switch (e.key) {
       case "0":
-        await logout();
+        logout()
+        Cookies.remove(TOKEN_KEY);
         actions.delUserInfo();
         router.navigate("/login");
         return;
@@ -34,13 +36,13 @@ const Header = () => {
       default:
         return;
     }
-  }
+  };
 
   function onClosePwd() {
     setPwdUserId(undefined);
   }
 
-  const items: ItemType[] = [
+  const items: MenuProps["items"] = [
     {
       key: "2",
       icon: <LockOutlined />,
@@ -65,7 +67,7 @@ const Header = () => {
       <Search />
       <Dropdown arrow menu={{ items, onClick }}>
         <div className={styles.user}>
-          <Avatar  />
+          <Avatar />
           <span>{user.name}</span>
         </div>
       </Dropdown>

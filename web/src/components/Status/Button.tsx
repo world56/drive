@@ -3,10 +3,10 @@ import { Button } from "antd";
 import { ENUM_COMMON } from "@/enum/common";
 import { CONSTANT_COMMON } from "@/constant/common";
 
-import type { BaseButtonProps } from "antd/es/button/button";
+import type { ButtonProps } from "antd";
 
 export interface TypeStatusButtonProps
-  extends Omit<BaseButtonProps, "type" | "small" | "children"> {
+  extends Omit<ButtonProps, "type" | "size" | "children"> {
   type: ENUM_COMMON.STATUS;
   onClick?(): void;
 }

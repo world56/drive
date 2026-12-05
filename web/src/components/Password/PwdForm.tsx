@@ -3,7 +3,6 @@ import { Form, Input } from "antd";
 
 import type { FormInstance } from "antd";
 import type { TypeUser } from "@/interface/user";
-import type { ValidatorRule } from "rc-field-form/lib/interface";
 
 const RULES_DEFAULT = [
   { required: true },
@@ -20,7 +19,7 @@ interface TypePwdFormProps {
    * @description 修改密码、注册用户初始化密码，password字段label不一样
    */
   change?: boolean;
-  form: FormInstance<TypeUser.ChangePWD>;
+  form: FormInstance;
 }
 
 /**
@@ -28,7 +27,7 @@ interface TypePwdFormProps {
  * @description 仅用作与“用户密码”相关操作
  */
 const PwdForm: React.FC<TypePwdFormProps> = ({ id, form, change }) => {
-  const onCheckPwd: ValidatorRule["validator"] = async (_r, value) => {
+  const onCheckPwd = async (_r: unknown, value: string) => {
     const bol = isEmpty(value) || form.getFieldValue("password") === value;
     return bol ? true : Promise.reject("确认密码不一致，请重新确认");
   };

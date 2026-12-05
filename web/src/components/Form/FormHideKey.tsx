@@ -1,20 +1,24 @@
-import { Form, Input } from 'antd';
+import { Form, Input } from "antd";
 
-import { DB_PRIMARY_KEY } from '@/config/db';
+import { DB_PRIMARY_KEY } from "@/config/db";
 
-import type { NamePath } from 'rc-field-form/lib/interface';
+import type { FormItemProps } from "antd";
 
 interface TypeFormHideKeyProps {
-  name?: NamePath;
+  name?: FormItemProps["name"];
   initialValue?: unknown;
 }
 
-const FormHideKey: React.FC<TypeFormHideKeyProps> = ({ name = DB_PRIMARY_KEY, initialValue }) => (
+const FormHideKey: React.FC<TypeFormHideKeyProps> = ({
+  name = DB_PRIMARY_KEY,
+  initialValue,
+}) => (
   <Form.Item
     hidden
-    className='none'
+    name={name}
+    className="none"
     initialValue={initialValue}
-    name={name}>
+  >
     <Input />
   </Form.Item>
 );

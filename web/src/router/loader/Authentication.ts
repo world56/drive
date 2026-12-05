@@ -4,7 +4,7 @@ import { redirect } from "react-router-dom";
 import { TOKEN_KEY } from "@/config/request";
 import { getUserInfo } from "@/store/saga/actions";
 
-import type { LoaderFunctionArgs } from "@remix-run/router";
+import type { LoaderFunctionArgs } from "react-router-dom";
 
 let uninstall: () => void;
 

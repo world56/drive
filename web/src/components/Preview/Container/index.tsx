@@ -131,7 +131,7 @@ const Container: React.FC<TypeContainerProps> = ({
     <div
       ref={ref}
       onMouseDown={onClick}
-      className={`${styles.layout} ${hover ? styles.hover : ""}`}
+      className={`${styles.layout} ${full ? styles.full : ""} ${hover ? styles.hover : ""}`}
       style={{ zIndex: defaultZIndex!, display: none ? "none" : "block" }}
     >
       <div

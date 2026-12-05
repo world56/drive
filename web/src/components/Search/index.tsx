@@ -4,8 +4,8 @@ import { Empty } from "antd";
 import { useState } from "react";
 import { useRequest } from "ahooks";
 import Container from "./Container";
+import { List } from "react-window";
 import styles from "./index.module.sass";
-import { FixedSizeList } from "react-window";
 import { getGlobalResources } from "@/api/resource";
 import { useToFolder, useActions, usePreviewFile } from "@/hooks";
 
@@ -62,14 +62,13 @@ const Search = () => {
       {desc ? (
         <Empty image={IMAGE} description={desc} />
       ) : (
-        <FixedSizeList
-          width={773}
-          height={600}
-          itemSize={60}
-          children={Item}
-          itemData={list}
+        <List
+          style={{ width: 773, height: 600 }}
+          rowHeight={60}
+          rowComponent={Item}
+          rowProps={{ items: list || [] }}
           className={styles.ctx}
-          itemCount={list?.length || 0}
+          rowCount={list?.length || 0}
         />
       )}
     </Container>

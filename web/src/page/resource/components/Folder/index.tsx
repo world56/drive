@@ -65,11 +65,14 @@ const Folder: React.FC = () => {
   return (
     <div style={{ minWidth: FOLDER_TREE_WIDTH }} className={styles.folder}>
       <div className={styles.darg} ref={ref} onMouseDown={onMouseDown} />
-      {resource.loading ? <Spin spinning={resource.loading} tip="正在加载文件夹目录" /> : null}
+      {resource.loading ? (
+        <Spin spinning={resource.loading} tip="正在加载文件夹目录" />
+      ) : null}
       {resource.folderTree.length ? (
         <Tree.DirectoryTree
           multiple
           blockNode
+          virtual={false}
           onSelect={onSelect}
           expandedKeys={expandedKeys}
           fieldNames={CONFIG_ANTD_COMP_FIELD}

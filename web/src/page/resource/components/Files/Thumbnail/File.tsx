@@ -1,4 +1,3 @@
-import { memo } from "react";
 import { Tooltip } from "antd";
 import { useStore } from "@/hooks";
 import { filesize } from "filesize";
@@ -11,23 +10,25 @@ import { CONSTANT_RESOURCE } from "@/constant/resource";
 import { API_PROXY_STORAGE_URL } from "@/config/request";
 
 import type { TypeResource } from "@/interface/resource";
-import type { GridChildComponentProps } from "react-window";
+import type { CellComponentProps } from "react-window";
 
-interface TypeItemProps extends GridChildComponentProps<TypeResource.DTO[][]> { }
+type TypeItemProps = {
+  rows: TypeResource.DTO[][];
+};
 
 /**
  * @name File 资源、文件图标
  */
-const File: React.FC<TypeItemProps> = ({
-  data,
+const File = ({
+  rows,
   style,
   rowIndex,
   columnIndex,
-}) => {
-  if (!data?.[rowIndex]?.[columnIndex]) return null;
+}: CellComponentProps<TypeItemProps>) => {
+  if (!rows?.[rowIndex]?.[columnIndex]) return null;
   const { selects } = useStore("resource");
   const { id, name, type, size, count, fullName, suffix, favorite, objectName } =
-    data[rowIndex][columnIndex];
+    rows[rowIndex][columnIndex];
   const IS_IMAGE = type === ENUM_RESOURCE.TYPE.IMAGE;
   const IS_FOLDER = type === ENUM_RESOURCE.TYPE.FOLDER;
   const IS_FAVORITE = favorite === ENUM_RESOURCE.FAVORITE.ENABLE;
@@ -72,4 +73,4 @@ const File: React.FC<TypeItemProps> = ({
   );
 };
 
-export default memo(File);
+export default File;

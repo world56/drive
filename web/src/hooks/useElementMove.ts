@@ -3,10 +3,12 @@ import { useRef } from "react";
 /**
  * @name useElementMove 移动元素
  */
-export default function useElementMove(ref: React.RefObject<HTMLDivElement>) {
+export default function useElementMove(
+  ref: React.RefObject<HTMLDivElement | null>,
+) {
   const direction = useRef<
-    "T" | "L" | "B" | "R" | "T_L" | "T_R" | "B_L" | "B_R"
-  >();
+    "T" | "L" | "B" | "R" | "T_L" | "T_R" | "B_L" | "B_R" | undefined
+  >(undefined);
   const ele = useRef({
     top: 0,
     left: 0,

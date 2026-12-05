@@ -13,9 +13,9 @@ import { DB_PRIMARY_KEY } from "@/config/db";
 import { CONSTANT_USER } from "@/constant/user";
 import { CONSTANT_COMMON } from "@/constant/common";
 
+import type { TableProps } from "antd";
 import type { TypeEditUserProps } from "./Edit";
 import type { TypeUser } from "@/interface/user";
-import type { ColumnsType } from "antd/es/table";
 import type { TypeResetPasswordProps } from "@/components/Password";
 
 /**
@@ -47,7 +47,7 @@ const User = () => {
     { refreshDeps: [pageSize, currentPage] },
   );
 
-  const columns: ColumnsType<TypeUser.DTO> = [
+  const columns: TableProps<TypeUser.DTO>["columns"] = [
     { title: "用户名称", dataIndex: "name" },
     { title: "登陆账号", dataIndex: "account" },
     {

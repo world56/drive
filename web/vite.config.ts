@@ -30,6 +30,7 @@ export default defineConfig({
       "/api": {
         target: "http://127.0.0.1:2000",
         changeOrigin: true,
+        secure: false,
       },
       "/static": {
         target: "http://127.0.0.1:2002",
@@ -40,7 +41,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": path.resolve(import.meta.dirname, "src"),
     },
   },
 });

@@ -1,7 +1,7 @@
 import { Thumbnail } from "react-pdf";
 import styles from "./index.module.sass";
 
-import type { ListChildComponentProps } from "react-window";
+import type { RowComponentProps } from "react-window";
 
 export const THUMB_WIDTH = 120;
 
@@ -13,17 +13,23 @@ export type ThumbData = {
 /**
  * @name Thumb 缩略图
  */
-const Thumb = ({ index, style, data }: ListChildComponentProps<ThumbData>) => {
-  const page = index + 1;
+const Thumb = ({
+  index,
+  style,
+  page,
+  onPick,
+  ariaAttributes,
+}: RowComponentProps<ThumbData>) => {
+  const current = index + 1;
 
   return (
-    <div style={style}>
+    <div style={style} {...ariaAttributes}>
       <div
-        className={`${styles.thumb} ${page === data.page ? styles.active : ""}`}
-        onClick={() => data.onPick(page)}
+        className={`${styles.thumb} ${current === page ? styles.active : ""}`}
+        onClick={() => onPick(current)}
       >
-        <Thumbnail pageNumber={page} width={THUMB_WIDTH} />
-        <span>{page}</span>
+        <Thumbnail pageNumber={current} width={THUMB_WIDTH} suspense={false} />
+        <span>{current}</span>
       </div>
     </div>
   );

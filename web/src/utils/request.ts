@@ -74,8 +74,10 @@ request.interceptors.response.use(
         case ENUM_HTTP.HTTP_CODE.UNAUTHORIZED:
           Cookies.remove(TOKEN_KEY);
           store.dispatch(ActionsUser.delUserInfo());
-          message.warning(data?.message || "账户异常");
-          // setTimeout(() => window.location.reload(), 1500);
+          message.warning(data?.message || "登录已失效，请重新登录");
+          if (window.location.pathname !== "/login") {
+            window.location.replace("/login");
+          }
           return Promise.reject();
         default:
           message.error(data.message);

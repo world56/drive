@@ -1,8 +1,8 @@
 import Item from "./Item";
+import { List } from "react-window";
 import { filesFormat } from "./utils";
 import { upload } from "@/api/storage";
 import Container from "./Container/index";
-import { FixedSizeList } from "react-window";
 import { useMemo, useRef, useState } from "react";
 import { getResourceByObjectName } from "@/api/resource";
 import { useStore, useToFolder, useEventListener } from "@/hooks";
@@ -203,13 +203,12 @@ const Upload = () => {
 
   return (
     <Container onEvent={onEvent} list={list} queue={queue.current}>
-      <FixedSizeList
-        width={352}
-        height={447}
-        itemSize={56}
-        children={Item}
-        itemData={list}
-        itemCount={list.length}
+      <List
+        style={{ width: 352, height: 447 }}
+        rowHeight={56}
+        rowComponent={Item}
+        rowProps={{ items: list }}
+        rowCount={list.length}
       />
     </Container>
   );

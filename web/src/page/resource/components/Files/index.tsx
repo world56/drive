@@ -33,7 +33,9 @@ const Files: React.FC<TypeFilesProps> = ({ data, onMenu, loading }) => {
     return data.slice().sort((a, b) => dir * compare(a, b));
   }, [data, sort]);
 
-  const dataCache = useRef<Record<string, NonNullable<typeof data>[number]>>();
+  const dataCache = useRef<
+    Record<string, NonNullable<typeof data>[number]> | undefined
+  >(undefined);
 
   // 预览、打开
   const onPreview: TypeThumbnailProps["onPreview"] = (type, id) => {

@@ -36,6 +36,8 @@ export namespace TypeUser {
   export interface ChangePWD extends Pick<DTO, "id" | "password"> {
     /** @param newPWD 新密码  */
     pwd: string;
+    /** @param confirmPwd 确认密码（仅前端表单校验） */
+    confirmPwd?: string;
   }
 
   /**

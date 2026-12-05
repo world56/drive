@@ -1,7 +1,7 @@
 import { Page } from "react-pdf";
 import styles from "./index.module.sass";
 
-import type { ListChildComponentProps } from "react-window";
+import type { RowComponentProps } from "react-window";
 
 export type SheetData = {
   width: number;
@@ -11,13 +11,20 @@ export type SheetData = {
 /**
  * @name Sheet 预览页
  */
-const Sheet = ({ index, style, data }: ListChildComponentProps<SheetData>) => (
-  <div style={style} className={styles.sheet}>
+const Sheet = ({
+  index,
+  style,
+  width,
+  onRender,
+  ariaAttributes,
+}: RowComponentProps<SheetData>) => (
+  <div style={style} className={styles.sheet} {...ariaAttributes}>
     <Page
       pageNumber={index + 1}
-      width={data.width}
+      width={width}
       loading={null}
-      onRenderSuccess={data.onRender}
+      suspense={false}
+      onRenderSuccess={onRender}
     />
   </div>
 );

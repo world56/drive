@@ -39,6 +39,7 @@ coverage.out
 .env
 .env.*
 !.env.example
+docker-compose.yaml
 
 # Project-specific generated resources
 /service-explorer/resource

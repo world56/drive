@@ -13,7 +13,7 @@ import styles from "./index.module.sass";
 import { ENUM_RESOURCE } from "@/enum/resource";
 import { CONSTANT_RESOURCE } from "@/constant/resource";
 
-import type { CheckboxGroupProps } from "antd/es/checkbox";
+type CheckboxGroupProps = React.ComponentProps<typeof Checkbox.Group>;
 
 const ICON = {
   [ENUM_RESOURCE.TYPE.AUDIO]: <AudioOutlined />,
