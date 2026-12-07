@@ -1,8 +1,15 @@
 .git
 .env
+.env.*
 **/.env
 **/tmp
 **/*.log
+**/.DS_Store
+**/.air.toml
 web/node_modules
 web/dist
 service/**/tmp
+service/**/bin
+*.md
+LICENSE*
+.dockerignore

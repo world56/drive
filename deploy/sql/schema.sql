@@ -1,10 +1,5 @@
--- Connect to an existing database (postgres), not drive. This file creates drive when it is missing.
---   psql "host=... user=... dbname=postgres port=... sslmode=disable" -v ON_ERROR_STOP=1 -f deploy/sql/20261126200000_init.sql
-
-SELECT 'CREATE DATABASE drive'
-WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = 'drive')\gexec
-
-\connect drive
+-- Docker / 已选定 dbname=drive 时使用（不做 CREATE DATABASE）
+-- postgres 官方镜像会在首次初始化时执行 /docker-entrypoint-initdb.d/*.sql
 
 CREATE TABLE public.users
 (

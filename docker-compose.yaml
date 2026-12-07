@@ -1,0 +1,205 @@
+# Drive — one-click local stack
+# Usage:
+#   docker compose up -d --build
+#   open http://localhost:2000
+#
+# Optional: copy .env.example → .env to override defaults.
+# Local overrides (not committed): docker-compose.override.yaml
+
+name: drive
+
+# 内网地址写死，避免本机 `.env`（给 air / 远程中间件用）把一键启动带偏。
+# 若要改账号口令 / 接外部中间件，用 docker-compose.override.yaml。
+x-app-env: &app-env
+  POSTGRES_DSN: host=postgres user=drive password=drive dbname=drive port=5432 sslmode=disable TimeZone=Asia/Shanghai
+  REDIS_URL: redis://redis:6379/0
+  RABBITMQ_URL: amqp://drive:drive@rabbitmq:5672/drive
+  JWT_SECRET: ${JWT_SECRET:-drive-dev-jwt-change-me}
+  MINIO_ADDR: minio:9000
+  MINIO_ACCESS_KEY: drive
+  MINIO_ACCESS_SECRET: drive123456
+  KKFILEVIEW_URL: http://kkfileview:8012
+  KKFILEVIEW_FILE_URL: http://storage:2004
+
+x-app: &app
+  restart: unless-stopped
+  environment: *app-env
+  networks:
+    - drive
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: drive
+      POSTGRES_USER: drive
+      POSTGRES_PASSWORD: drive
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drive -d drive"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - drive
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - drive
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: drive
+      RABBITMQ_DEFAULT_PASS: drive
+      RABBITMQ_DEFAULT_VHOST: drive
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks:
+      - drive
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: drive
+      MINIO_ROOT_PASSWORD: drive123456
+    volumes:
+      - minio_data:/data
+    # 官方镜像极简，无 curl；应用侧会自动建 bucket，重启策略兜底连通性
+    networks:
+      - drive
+
+  auth:
+    <<: *app
+    image: drive-auth:local
+    build:
+      context: .
+      dockerfile: service/auth/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  asset:
+    <<: *app
+    image: drive-asset:local
+    build:
+      context: .
+      dockerfile: service/asset/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  stats:
+    <<: *app
+    image: drive-stats:local
+    build:
+      context: .
+      dockerfile: service/stats/Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+      asset:
+        condition: service_started
+      storage:
+        condition: service_started
+
+  storage:
+    <<: *app
+    image: drive-storage:local
+    build:
+      context: .
+      dockerfile: service/storage/Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      asset:
+        condition: service_started
+
+  # 文档预览（Office 等）；镜像约 1.2GB，首次拉取较慢
+  kkfileview:
+    image: registry.cn-chengdu.aliyuncs.com/hubcache/fileview:latest
+    restart: unless-stopped
+    environment:
+      KK_TRUST_HOST: storage,gateway,localhost,127.0.0.1
+    volumes:
+      - kkfileview_data:/opt/kkFileView-5.0.3/file
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8012/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 10
+    depends_on:
+      storage:
+        condition: service_started
+    networks:
+      - drive
+
+  gateway:
+    <<: *app
+    image: drive-gateway:local
+    build:
+      context: .
+      dockerfile: service/gateway/Dockerfile
+    ports:
+      - "${DRIVE_PORT:-2000}:2000"
+    depends_on:
+      auth:
+        condition: service_started
+      asset:
+        condition: service_started
+      stats:
+        condition: service_started
+      storage:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      # 预览未就绪不影响主站；kkFileView 起来后即可用
+      kkfileview:
+        condition: service_started
+
+networks:
+  drive:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  minio_data:
+  kkfileview_data:

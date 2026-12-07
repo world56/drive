@@ -39,7 +39,10 @@ coverage.out
 .env
 .env.*
 !.env.example
-docker-compose.yaml
+
+# Local compose overrides (secrets / extra ports)
+docker-compose.override.yaml
+docker-compose.override.yml
 
 # Project-specific generated resources
 /service-explorer/resource
