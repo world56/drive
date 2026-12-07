@@ -1,39 +1,261 @@
 .layout
   width: 100%
   height: 100%
-  margin: auto
   display: flex
   user-select: none
-  justify-content: center
+  background: #fff
+
+.showcase
+  flex: 0 0 50%
+  width: 50%
+  min-width: 0
+  padding: 18px
+  display: flex
+
+  .showcaseInner
+    flex: 1
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+    gap: 48px
+    padding: 56px 40px
+    border-radius: 20px
+    border: 1px solid #eaecf0
+    background-color: #f9fafb
+    background-image: radial-gradient(#d0d5dd 0.9px, transparent 0.9px)
+    background-size: 18px 18px
+    color: #98a2b3
+
+  .copy
+    text-align: center
+    max-width: 420px
+
+    h2
+      margin: 0 0 10px
+      font-size: 28px
+      font-weight: 700
+      letter-spacing: -0.02em
+      color: #101828
+
+    p
+      margin: 0
+      font-size: 15px
+      line-height: 1.6
+      color: #667085
+
+  .graph
+    position: relative
+    width: min(420px, 70%)
+    aspect-ratio: 1
+    margin: 24px 0
+
+  .graphCore
+    position: absolute
+    z-index: 2
+    top: 50%
+    left: 50%
+    width: 72px
+    height: 72px
+    display: flex
+    align-items: center
+    justify-content: center
+    border-radius: 18px
+    background: #fff
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.04)
+    transform: translate(-50%, -50%)
+    animation: corePulse 5.5s ease-in-out infinite
+
+    img
+      width: 40px
+      height: 40px
+
+  .orbit
+    position: absolute
+    inset: 0
+    animation: orbitSpin 90s linear infinite
+
+  .lines
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    color: #d0d5dd
+
+    line
+      animation: lineFlow 4.8s linear infinite
+
+  .node
+    position: absolute
+    z-index: 1
+    width: 48px
+    height: 48px
+    display: flex
+    align-items: center
+    justify-content: center
+    border-radius: 12px
+    background: #fff
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06), 0 0 0 1px #eaecf0
+    transform: translate(-50%, -50%)
+    animation: nodeFloat 5s ease-in-out infinite, nodeCounter 90s linear infinite
+
+    img
+      width: 28px
+      height: 28px
+      display: block
+      object-fit: contain
+
+  @for $i from 0 through 7
+    .n#{$i}
+      animation-delay: #{0.22s * $i}, 0s
+
+  .n0
+    top: 16%
+    left: 50%
+  .n1
+    top: 25%
+    left: 74%
+  .n2
+    top: 50%
+    left: 84%
+  .n3
+    top: 75%
+    left: 74%
+  .n4
+    top: 84%
+    left: 50%
+  .n5
+    top: 75%
+    left: 26%
+  .n6
+    top: 50%
+    left: 16%
+  .n7
+    top: 25%
+    left: 26%
+
+@keyframes orbitSpin
+  to
+    transform: rotate(360deg)
+
+@keyframes nodeCounter
+  to
+    transform: translate(-50%, -50%) rotate(-360deg)
+
+@keyframes nodeFloat
+  0%, 100%
+    filter: drop-shadow(0 2px 4px rgba(16, 24, 40, 0.04))
+  50%
+    filter: drop-shadow(0 8px 12px rgba(16, 24, 40, 0.12))
+
+@keyframes corePulse
+  0%, 100%
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.04)
+  50%
+    box-shadow: 0 12px 32px rgba(41, 83, 255, 0.16), 0 0 0 1px rgba(41, 83, 255, 0.08)
+
+@keyframes lineFlow
+  to
+    stroke-dashoffset: -12
+
+@media (prefers-reduced-motion: reduce)
+  .showcase
+    .orbit,
+    .graphCore,
+    .node,
+    .lines line
+      animation: none !important
+
+.login
+  flex: 0 0 50%
+  width: 50%
+  height: 100%
+  display: grid
+  place-items: center
+  padding: 40px 0
+  background: #fff
+  border-left: 1px solid #f2f4f7
+  box-sizing: border-box
+
+  & > div
+    width: 380px
+    max-width: calc(100% - 112px)
+
+    img
+      width: 40px
+      height: 40px
+      display: block
+      margin: 0 auto 20px
+      padding: 12px
+      box-sizing: content-box
+      border-radius: 14px
+      background: #fff
+      box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08), 0 0 0 1px #eaecf0
+
+    h1
+      margin: 0 0 8px
+      text-align: center
+      font-size: 26px
+      font-weight: 700
+      letter-spacing: -0.02em
+      color: #101828
+
+    .hint
+      margin: 0 0 28px
+      text-align: center
+      font-size: 14px
+      color: #667085
+
+    button
+      height: 42px
+
+  form > :global(.ant-form-item):nth-child(3)
+    margin: 0
+
+  :global(.ant-checkbox-wrapper)
+    margin-bottom: 20px
+
+  :global(.ant-form-item)
+    margin-bottom: 18px
+
+  :global(.ant-input-affix-wrapper),
+  :global(.ant-input)
+    height: 44px
+    border-radius: 8px
+    border-color: #d0d5dd
+    padding: 4px 14px
+    box-shadow: none !important
+
+  :global(.ant-input-affix-wrapper:hover),
+  :global(.ant-input-affix-wrapper-focused),
+  :global(.ant-input:hover),
+  :global(.ant-input:focus)
+    border-color: #98a2b3
+
+  :global(.ant-input-affix-wrapper .ant-input)
+    height: auto
+    border: none
+    padding: 0
+    box-shadow: none !important
+
+  :global(.ant-btn)
+    width: 100%
+    height: 44px !important
+    margin-top: 6px
+    border-radius: 8px
+    font-weight: 600
+
+@media (max-width: 900px)
+  .layout
+    flex-direction: column
+
+  .showcase
+    display: none
 
   .login
-    width: 500px
-    height: 100%
-    display: flex
-    user-select: none
-    align-items: center
+    width: 100%
+    flex-basis: 100%
+    padding: 32px 0
 
     & > div
-      width: 100%
-      padding: 0 20px 80px 20px
-      button
-        height: 38px
-      img
-        width: 140px
-        margin: auto
-        display: block
-        margin-bottom: 35px
-
-    form > :global(.ant-form-item):nth-child(3)
-      margin: 0
-
-    :global(.ant-checkbox-wrapper)
-      margin-bottom: 20px
-
-    :global(.ant-input-affix-wrapper)
-      height: 45px
-      padding: 3px 14px
-
-    :global(.ant-btn)
-      width: 100%
-      height: 42px !important
+      max-width: calc(100% - 48px)
