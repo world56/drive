@@ -117,7 +117,7 @@ type UpdateRecyclesReq struct {
 }
 
 type UpdateResourceReq struct {
-	Id       int64   `json:"id"`
+	Id       int64   `json:"id,string"`
 	Name     string  `json:"name"`
 	ParentId *int64  `json:"parentId,string,optional"`
 	Remark   *string `json:"remark,optional"`

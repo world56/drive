@@ -34,13 +34,14 @@
     font-size: 14.5px
     :global(.anticon)
       font-size: 16px
-    &::before
-      border-radius: 10px
   :global(.ant-tree-treenode-selected)
+    background: #F1F5F9 !important
     span
       color: #0F172A !important
-    &::before
-      background: #F1F5F9 !important
+    :global(.ant-tree-node-content-wrapper)
+      color: #0F172A !important
+      &::before, &:hover::before
+        background: #F1F5F9 !important
 
   :global(.ant-tree-node-content-wrapper)
     height: 36px
@@ -48,6 +49,9 @@
     overflow: hidden
     border-radius: 10px
     align-items: center
+
+    &::before
+      border-radius: 10px
 
     :global(.ant-tree-title)
       padding-left: 2px

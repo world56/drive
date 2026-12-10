@@ -3,10 +3,12 @@
   width: 10px
   height: 10px
   position: absolute
+  touch-action: none
 
 .edge
   z-index: 1
   position: absolute
+  touch-action: none
 
 .hover
   .title
@@ -30,11 +32,14 @@
   .title
     position: absolute
     user-select: none
+    touch-action: none
     top: 0
+    left: 0
     z-index: 1
     height: 38px
     padding: 0 10px
-    width: calc(100% - 20px)
+    width: 100%
+    box-sizing: border-box
     background: rgba(0, 0, 0, 0.3)
     display: flex
     align-items: center

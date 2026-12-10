@@ -136,7 +136,7 @@ const Container: React.FC<TypeContainerProps> = ({
     >
       <div
         className={styles.title}
-        onMouseDown={onPosition}
+        onPointerDown={onPosition}
         style={{ backgroundColor }}
         onDoubleClick={onDoubleClick}
       >
@@ -156,25 +156,25 @@ const Container: React.FC<TypeContainerProps> = ({
       <div className={className}>{children}</div>
       {size ? (
         <>
-          <div className={styles.t} onMouseDown={(e) => onDragSize(e, "T")} />
-          <div className={styles.b} onMouseDown={(e) => onDragSize(e, "B")} />
-          <div className={styles.l} onMouseDown={(e) => onDragSize(e, "L")} />
-          <div className={styles.r} onMouseDown={(e) => onDragSize(e, "R")} />
+          <div className={styles.t} onPointerDown={(e) => onDragSize(e, "T")} />
+          <div className={styles.b} onPointerDown={(e) => onDragSize(e, "B")} />
+          <div className={styles.l} onPointerDown={(e) => onDragSize(e, "L")} />
+          <div className={styles.r} onPointerDown={(e) => onDragSize(e, "R")} />
           <div
             className={styles.bl}
-            onMouseDown={(e) => onDragSize(e, "B_L")}
+            onPointerDown={(e) => onDragSize(e, "B_L")}
           />
           <div
             className={styles.br}
-            onMouseDown={(e) => onDragSize(e, "B_R")}
+            onPointerDown={(e) => onDragSize(e, "B_R")}
           />
           <div
             className={styles.tl}
-            onMouseDown={(e) => onDragSize(e, "T_L")}
+            onPointerDown={(e) => onDragSize(e, "T_L")}
           />
           <div
             className={styles.tr}
-            onMouseDown={(e) => onDragSize(e, "T_R")}
+            onPointerDown={(e) => onDragSize(e, "T_R")}
           />
         </>
       ) : null}

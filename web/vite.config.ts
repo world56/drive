@@ -1,7 +1,7 @@
 import path from "path";
+import react from "@vitejs/plugin-react";
 import { createRequire } from "node:module";
 import { defineConfig, normalizePath } from "vite";
-import react from "@vitejs/plugin-react";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
 const require = createRequire(import.meta.url);
