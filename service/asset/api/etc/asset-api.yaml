@@ -6,3 +6,8 @@ AssetRpc:
   Endpoints:
     - 127.0.0.1:2021
   NonBlock: true
+
+AuthRpc:
+  Endpoints:
+    - 127.0.0.1:2011
+  NonBlock: true

@@ -8,8 +8,6 @@ import (
 	"asset/rpc/pb"
 
 	"github.com/zeromicro/go-zero/core/logx"
-
-	userclient "auth/rpc/client/user"
 )
 
 type GetResourceLogic struct {
@@ -41,17 +39,6 @@ func (l *GetResourceLogic) GetResource(in *pb.GetResourceReq) (*pb.ResourceInfo,
 		Group("r.id").
 		Scan(&resource).Error; err != nil {
 		return nil, err
-	}
-
-	user, err := l.svcCtx.UserRpc.GetUser(l.ctx, &userclient.GetUserReq{
-		Id: resource.CreatorId,
-	})
-	if err != nil || user == nil {
-		unknown := "UNKNOWN"
-		resource.CreatorName = &unknown
-	} else {
-		name := user.Name
-		resource.CreatorName = &name
 	}
 
 	return &resource, nil

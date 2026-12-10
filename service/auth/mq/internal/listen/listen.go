@@ -15,8 +15,8 @@ func Start(ctx context.Context, svcCtx *svc.ServiceContext) error {
 	g, _ := errgroup.WithContext(ctx)
 
 	g.Go(func() error {
-		log.Printf("mq consumer starting: log")
-		return svcCtx.RabbitMQ.Serve("create", "auth-log-create", logC.Consume)
+		log.Printf("mq consumer starting: log-create")
+		return svcCtx.RabbitMQ.Serve("log-create", "auth-log-create", logC.Consume)
 	})
 
 	return g.Wait()

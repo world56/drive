@@ -8,7 +8,8 @@ import (
 
 	"auth/rpc/internal/svc"
 	"auth/rpc/pb"
-	statsclient "stats/rpc/client/stats"
+	rabbitmq "common/rabbitmq"
+	statspb "stats/rpc/pb"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -42,11 +43,14 @@ func (l *GetLoginUserLogic) GetLoginUser(in *pb.LoginUserReq) (*pb.GetLoginUserR
 		return nil, errors.New("Failed to acquire a character")
 	}
 
-	go func(id string) {
-		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-		defer cancel()
-		_, _ = l.svcCtx.StatsRpc.UpdateAccess(ctx, &statsclient.UpdateAccessReq{UserId: id})
-	}(in.Id)
+	pubCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	l.svcCtx.RabbitMQ.Publish(pubCtx, rabbitmq.PublishOptions{
+		Exchange:    "stats",
+		RoutingKey:  "stats-access",
+		ContentType: "application/protobuf",
+		Message:     &statspb.UpdateAccessReq{UserId: in.Id},
+	})
 
 	return &pb.GetLoginUserResp{
 		Id:      user["id"],

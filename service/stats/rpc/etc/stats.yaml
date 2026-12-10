@@ -2,13 +2,3 @@ Name: stats.rpc
 ListenOn: 0.0.0.0:2031
 
 RedisUrl: "${REDIS_URL}"
-
-AssetRpc:
-  Endpoints:
-    - 127.0.0.1:2021
-  NonBlock: true
-
-StorageRpc:
-  Endpoints:
-    - 127.0.0.1:8081
-  NonBlock: true

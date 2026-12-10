@@ -126,82 +126,6 @@ func (x *HotItem) GetValue() float64 {
 	return 0
 }
 
-type ResourceItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	FullName      string                 `protobuf:"bytes,2,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
-	ParentId      *int64                 `protobuf:"varint,3,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
-	Type          int32                  `protobuf:"varint,4,opt,name=type,proto3" json:"type,omitempty"`
-	Count         int64                  `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"` // 收藏排行用；最近上传可忽略
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResourceItem) Reset() {
-	*x = ResourceItem{}
-	mi := &file_stats_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResourceItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResourceItem) ProtoMessage() {}
-
-func (x *ResourceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResourceItem.ProtoReflect.Descriptor instead.
-func (*ResourceItem) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ResourceItem) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-func (x *ResourceItem) GetFullName() string {
-	if x != nil {
-		return x.FullName
-	}
-	return ""
-}
-
-func (x *ResourceItem) GetParentId() int64 {
-	if x != nil && x.ParentId != nil {
-		return *x.ParentId
-	}
-	return 0
-}
-
-func (x *ResourceItem) GetType() int32 {
-	if x != nil {
-		return x.Type
-	}
-	return 0
-}
-
-func (x *ResourceItem) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
 type UpdateAccessReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -211,7 +135,7 @@ type UpdateAccessReq struct {
 
 func (x *UpdateAccessReq) Reset() {
 	*x = UpdateAccessReq{}
-	mi := &file_stats_proto_msgTypes[3]
+	mi := &file_stats_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -223,7 +147,7 @@ func (x *UpdateAccessReq) String() string {
 func (*UpdateAccessReq) ProtoMessage() {}
 
 func (x *UpdateAccessReq) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[3]
+	mi := &file_stats_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -236,7 +160,7 @@ func (x *UpdateAccessReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAccessReq.ProtoReflect.Descriptor instead.
 func (*UpdateAccessReq) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{3}
+	return file_stats_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *UpdateAccessReq) GetUserId() string {
@@ -255,7 +179,7 @@ type UpdateHotReq struct {
 
 func (x *UpdateHotReq) Reset() {
 	*x = UpdateHotReq{}
-	mi := &file_stats_proto_msgTypes[4]
+	mi := &file_stats_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -267,7 +191,7 @@ func (x *UpdateHotReq) String() string {
 func (*UpdateHotReq) ProtoMessage() {}
 
 func (x *UpdateHotReq) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[4]
+	mi := &file_stats_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -280,7 +204,7 @@ func (x *UpdateHotReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateHotReq.ProtoReflect.Descriptor instead.
 func (*UpdateHotReq) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{4}
+	return file_stats_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *UpdateHotReq) GetName() string {
@@ -300,7 +224,7 @@ type UpdateResourceReq struct {
 
 func (x *UpdateResourceReq) Reset() {
 	*x = UpdateResourceReq{}
-	mi := &file_stats_proto_msgTypes[5]
+	mi := &file_stats_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +236,7 @@ func (x *UpdateResourceReq) String() string {
 func (*UpdateResourceReq) ProtoMessage() {}
 
 func (x *UpdateResourceReq) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[5]
+	mi := &file_stats_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +249,7 @@ func (x *UpdateResourceReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateResourceReq.ProtoReflect.Descriptor instead.
 func (*UpdateResourceReq) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{5}
+	return file_stats_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *UpdateResourceReq) GetCalculation() string {
@@ -342,74 +266,6 @@ func (x *UpdateResourceReq) GetCount() map[int32]int32 {
 	return nil
 }
 
-type GetStorageResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Free          uint64                 `protobuf:"varint,1,opt,name=free,proto3" json:"free,omitempty"`
-	Total         uint64                 `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
-	Used          uint64                 `protobuf:"varint,3,opt,name=used,proto3" json:"used,omitempty"`
-	Storage       map[string]int64       `protobuf:"bytes,4,rep,name=storage,proto3" json:"storage,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetStorageResp) Reset() {
-	*x = GetStorageResp{}
-	mi := &file_stats_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetStorageResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetStorageResp) ProtoMessage() {}
-
-func (x *GetStorageResp) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetStorageResp.ProtoReflect.Descriptor instead.
-func (*GetStorageResp) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *GetStorageResp) GetFree() uint64 {
-	if x != nil {
-		return x.Free
-	}
-	return 0
-}
-
-func (x *GetStorageResp) GetTotal() uint64 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *GetStorageResp) GetUsed() uint64 {
-	if x != nil {
-		return x.Used
-	}
-	return 0
-}
-
-func (x *GetStorageResp) GetStorage() map[string]int64 {
-	if x != nil {
-		return x.Storage
-	}
-	return nil
-}
-
 type GetAccessTrendsResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	List          []*AccessItem          `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
@@ -419,7 +275,7 @@ type GetAccessTrendsResp struct {
 
 func (x *GetAccessTrendsResp) Reset() {
 	*x = GetAccessTrendsResp{}
-	mi := &file_stats_proto_msgTypes[7]
+	mi := &file_stats_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -431,7 +287,7 @@ func (x *GetAccessTrendsResp) String() string {
 func (*GetAccessTrendsResp) ProtoMessage() {}
 
 func (x *GetAccessTrendsResp) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[7]
+	mi := &file_stats_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -444,7 +300,7 @@ func (x *GetAccessTrendsResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAccessTrendsResp.ProtoReflect.Descriptor instead.
 func (*GetAccessTrendsResp) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{7}
+	return file_stats_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetAccessTrendsResp) GetList() []*AccessItem {
@@ -463,7 +319,7 @@ type GetHotResp struct {
 
 func (x *GetHotResp) Reset() {
 	*x = GetHotResp{}
-	mi := &file_stats_proto_msgTypes[8]
+	mi := &file_stats_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -475,7 +331,7 @@ func (x *GetHotResp) String() string {
 func (*GetHotResp) ProtoMessage() {}
 
 func (x *GetHotResp) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[8]
+	mi := &file_stats_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -488,54 +344,10 @@ func (x *GetHotResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHotResp.ProtoReflect.Descriptor instead.
 func (*GetHotResp) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{8}
+	return file_stats_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetHotResp) GetList() []*HotItem {
-	if x != nil {
-		return x.List
-	}
-	return nil
-}
-
-type GetResourceResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	List          []*ResourceItem        `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetResourceResp) Reset() {
-	*x = GetResourceResp{}
-	mi := &file_stats_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetResourceResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetResourceResp) ProtoMessage() {}
-
-func (x *GetResourceResp) ProtoReflect() protoreflect.Message {
-	mi := &file_stats_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetResourceResp.ProtoReflect.Descriptor instead.
-func (*GetResourceResp) Descriptor() ([]byte, []int) {
-	return file_stats_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *GetResourceResp) GetList() []*ResourceItem {
 	if x != nil {
 		return x.List
 	}
@@ -553,15 +365,7 @@ const file_stats_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\x03R\x05value\"3\n" +
 	"\aHotItem\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x01R\x05value\"\x95\x01\n" +
-	"\fResourceItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1b\n" +
-	"\tfull_name\x18\x02 \x01(\tR\bfullName\x12 \n" +
-	"\tparent_id\x18\x03 \x01(\x03H\x00R\bparentId\x88\x01\x01\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\x05R\x04type\x12\x14\n" +
-	"\x05count\x18\x05 \x01(\x03R\x05countB\f\n" +
-	"\n" +
-	"_parent_id\"*\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value\"*\n" +
 	"\x0fUpdateAccessReq\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"\"\n" +
 	"\fUpdateHotReq\x12\x12\n" +
@@ -572,29 +376,15 @@ const file_stats_proto_rawDesc = "" +
 	"\n" +
 	"CountEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xc8\x01\n" +
-	"\x0eGetStorageResp\x12\x12\n" +
-	"\x04free\x18\x01 \x01(\x04R\x04free\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x04R\x05total\x12\x12\n" +
-	"\x04used\x18\x03 \x01(\x04R\x04used\x12<\n" +
-	"\astorage\x18\x04 \x03(\v2\".stats.GetStorageResp.StorageEntryR\astorage\x1a:\n" +
-	"\fStorageEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"<\n" +
+	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"<\n" +
 	"\x13GetAccessTrendsResp\x12%\n" +
 	"\x04list\x18\x01 \x03(\v2\x11.stats.AccessItemR\x04list\"0\n" +
 	"\n" +
 	"GetHotResp\x12\"\n" +
-	"\x04list\x18\x01 \x03(\v2\x0e.stats.HotItemR\x04list\":\n" +
-	"\x0fGetResourceResp\x12'\n" +
-	"\x04list\x18\x01 \x03(\v2\x13.stats.ResourceItemR\x04list2\x90\x04\n" +
-	"\x05Stats\x12=\n" +
-	"\n" +
-	"GetStorage\x12\x16.google.protobuf.Empty\x1a\x15.stats.GetStorageResp\"\x00\x12G\n" +
+	"\x04list\x18\x01 \x03(\v2\x0e.stats.HotItemR\x04list2\xcf\x02\n" +
+	"\x05Stats\x12G\n" +
 	"\x0fGetAccessTrends\x12\x16.google.protobuf.Empty\x1a\x1a.stats.GetAccessTrendsResp\"\x00\x125\n" +
-	"\x06GetHot\x12\x16.google.protobuf.Empty\x1a\x11.stats.GetHotResp\"\x00\x12?\n" +
-	"\vGetRecently\x12\x16.google.protobuf.Empty\x1a\x16.stats.GetResourceResp\"\x00\x12?\n" +
-	"\vGetFavorite\x12\x16.google.protobuf.Empty\x1a\x16.stats.GetResourceResp\"\x00\x12:\n" +
+	"\x06GetHot\x12\x16.google.protobuf.Empty\x1a\x11.stats.GetHotResp\"\x00\x12:\n" +
 	"\tUpdateHot\x12\x13.stats.UpdateHotReq\x1a\x16.google.protobuf.Empty\"\x00\x12@\n" +
 	"\fUpdateAccess\x12\x16.stats.UpdateAccessReq\x1a\x16.google.protobuf.Empty\"\x00\x12H\n" +
 	"\x12UpdateStorageCount\x12\x18.stats.UpdateResourceReq\x1a\x16.google.protobuf.Empty\"\x00B\x06Z\x04./pbb\x06proto3"
@@ -611,49 +401,37 @@ func file_stats_proto_rawDescGZIP() []byte {
 	return file_stats_proto_rawDescData
 }
 
-var file_stats_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_stats_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_stats_proto_goTypes = []any{
 	(*AccessItem)(nil),          // 0: stats.AccessItem
 	(*HotItem)(nil),             // 1: stats.HotItem
-	(*ResourceItem)(nil),        // 2: stats.ResourceItem
-	(*UpdateAccessReq)(nil),     // 3: stats.UpdateAccessReq
-	(*UpdateHotReq)(nil),        // 4: stats.UpdateHotReq
-	(*UpdateResourceReq)(nil),   // 5: stats.UpdateResourceReq
-	(*GetStorageResp)(nil),      // 6: stats.GetStorageResp
-	(*GetAccessTrendsResp)(nil), // 7: stats.GetAccessTrendsResp
-	(*GetHotResp)(nil),          // 8: stats.GetHotResp
-	(*GetResourceResp)(nil),     // 9: stats.GetResourceResp
-	nil,                         // 10: stats.UpdateResourceReq.CountEntry
-	nil,                         // 11: stats.GetStorageResp.StorageEntry
-	(*emptypb.Empty)(nil),       // 12: google.protobuf.Empty
+	(*UpdateAccessReq)(nil),     // 2: stats.UpdateAccessReq
+	(*UpdateHotReq)(nil),        // 3: stats.UpdateHotReq
+	(*UpdateResourceReq)(nil),   // 4: stats.UpdateResourceReq
+	(*GetAccessTrendsResp)(nil), // 5: stats.GetAccessTrendsResp
+	(*GetHotResp)(nil),          // 6: stats.GetHotResp
+	nil,                         // 7: stats.UpdateResourceReq.CountEntry
+	(*emptypb.Empty)(nil),       // 8: google.protobuf.Empty
 }
 var file_stats_proto_depIdxs = []int32{
-	10, // 0: stats.UpdateResourceReq.count:type_name -> stats.UpdateResourceReq.CountEntry
-	11, // 1: stats.GetStorageResp.storage:type_name -> stats.GetStorageResp.StorageEntry
-	0,  // 2: stats.GetAccessTrendsResp.list:type_name -> stats.AccessItem
-	1,  // 3: stats.GetHotResp.list:type_name -> stats.HotItem
-	2,  // 4: stats.GetResourceResp.list:type_name -> stats.ResourceItem
-	12, // 5: stats.Stats.GetStorage:input_type -> google.protobuf.Empty
-	12, // 6: stats.Stats.GetAccessTrends:input_type -> google.protobuf.Empty
-	12, // 7: stats.Stats.GetHot:input_type -> google.protobuf.Empty
-	12, // 8: stats.Stats.GetRecently:input_type -> google.protobuf.Empty
-	12, // 9: stats.Stats.GetFavorite:input_type -> google.protobuf.Empty
-	4,  // 10: stats.Stats.UpdateHot:input_type -> stats.UpdateHotReq
-	3,  // 11: stats.Stats.UpdateAccess:input_type -> stats.UpdateAccessReq
-	5,  // 12: stats.Stats.UpdateStorageCount:input_type -> stats.UpdateResourceReq
-	6,  // 13: stats.Stats.GetStorage:output_type -> stats.GetStorageResp
-	7,  // 14: stats.Stats.GetAccessTrends:output_type -> stats.GetAccessTrendsResp
-	8,  // 15: stats.Stats.GetHot:output_type -> stats.GetHotResp
-	9,  // 16: stats.Stats.GetRecently:output_type -> stats.GetResourceResp
-	9,  // 17: stats.Stats.GetFavorite:output_type -> stats.GetResourceResp
-	12, // 18: stats.Stats.UpdateHot:output_type -> google.protobuf.Empty
-	12, // 19: stats.Stats.UpdateAccess:output_type -> google.protobuf.Empty
-	12, // 20: stats.Stats.UpdateStorageCount:output_type -> google.protobuf.Empty
-	13, // [13:21] is the sub-list for method output_type
-	5,  // [5:13] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	7, // 0: stats.UpdateResourceReq.count:type_name -> stats.UpdateResourceReq.CountEntry
+	0, // 1: stats.GetAccessTrendsResp.list:type_name -> stats.AccessItem
+	1, // 2: stats.GetHotResp.list:type_name -> stats.HotItem
+	8, // 3: stats.Stats.GetAccessTrends:input_type -> google.protobuf.Empty
+	8, // 4: stats.Stats.GetHot:input_type -> google.protobuf.Empty
+	3, // 5: stats.Stats.UpdateHot:input_type -> stats.UpdateHotReq
+	2, // 6: stats.Stats.UpdateAccess:input_type -> stats.UpdateAccessReq
+	4, // 7: stats.Stats.UpdateStorageCount:input_type -> stats.UpdateResourceReq
+	5, // 8: stats.Stats.GetAccessTrends:output_type -> stats.GetAccessTrendsResp
+	6, // 9: stats.Stats.GetHot:output_type -> stats.GetHotResp
+	8, // 10: stats.Stats.UpdateHot:output_type -> google.protobuf.Empty
+	8, // 11: stats.Stats.UpdateAccess:output_type -> google.protobuf.Empty
+	8, // 12: stats.Stats.UpdateStorageCount:output_type -> google.protobuf.Empty
+	8, // [8:13] is the sub-list for method output_type
+	3, // [3:8] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_stats_proto_init() }
@@ -661,14 +439,13 @@ func file_stats_proto_init() {
 	if File_stats_proto != nil {
 		return
 	}
-	file_stats_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_stats_proto_rawDesc), len(file_stats_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

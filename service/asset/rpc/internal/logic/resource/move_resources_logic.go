@@ -92,8 +92,8 @@ func (l *MoveResourcesLogic) MoveResources(in *pb.MoveResourcesReq) (*emptypb.Em
 		Where("id IN ?", in.Ids).
 		Find(&moved).Error; err == nil {
 		l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-			RoutingKey:  "create",
 			Exchange:    "log",
+			RoutingKey:  "log-create",
 			ContentType: "application/protobuf",
 			Message: &authpb.CreateLogReq{
 				CreateTime: time.Now().UnixMilli(),

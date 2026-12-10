@@ -9,6 +9,7 @@ import (
 	"asset/api/internal/svc"
 	"asset/api/internal/types"
 	"asset/rpc/pb"
+	userclient "auth/rpc/client/user"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -33,8 +34,18 @@ func (l *GetResourceLogic) GetResource(req *types.GetResourceReq) (resp *types.G
 		return nil, err
 	}
 
+	creatorName := "UNKNOWN"
+	if data.GetCreatorId() != "" {
+		user, err := l.svcCtx.UserRpc.GetUser(l.ctx, &userclient.GetUserReq{Id: data.GetCreatorId()})
+		if err != nil {
+			l.Errorf("@-ERROR user-rpc GetUser failed: creatorId=%s, err=%v", data.GetCreatorId(), err)
+		} else if user != nil {
+			creatorName = user.Name
+		}
+	}
+
 	return &types.GetResourceResp{
-		CreatorName:   data.GetCreatorName(),
+		CreatorName:   creatorName,
 		Id:            data.Id,
 		Name:          data.Name,
 		FullName:      data.FullName,

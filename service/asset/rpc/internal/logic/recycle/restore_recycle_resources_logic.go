@@ -55,8 +55,8 @@ func (l *RestoreRecycleResourcesLogic) RestoreRecycleResources(in *pb.UpdateRecy
 	}
 
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-		RoutingKey:  "create",
 		Exchange:    "log",
+		RoutingKey:  "log-create",
 		ContentType: "application/protobuf",
 		Message: &authpb.CreateLogReq{
 			OperatorId: user.Id,

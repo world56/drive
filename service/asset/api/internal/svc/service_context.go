@@ -9,6 +9,7 @@ import (
 	favoriteclient "asset/rpc/client/favorite"
 	recycleclient "asset/rpc/client/recycle"
 	resourceclient "asset/rpc/client/resource"
+	userclient "auth/rpc/client/user"
 	interceptorclient "common/interceptor/client"
 
 	"github.com/zeromicro/go-zero/rest"
@@ -21,12 +22,16 @@ type ServiceContext struct {
 	RecycleRpc  recycleclient.Recycle
 	ResourceRpc resourceclient.Resource
 	FavoriteRpc favoriteclient.Favorite
+	UserRpc     userclient.User
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
+	authRpc := zrpc.MustNewClient(c.AuthRpc, zrpc.WithUnaryClientInterceptor(interceptorclient.UnaryUser))
 	assetRpc := zrpc.MustNewClient(c.AssetRpc, zrpc.WithUnaryClientInterceptor(interceptorclient.UnaryUser))
+
 	return &ServiceContext{
 		Config:      c,
+		UserRpc:     userclient.NewUser(authRpc),
 		RecycleRpc:  recycleclient.NewRecycle(assetRpc),
 		ResourceRpc: resourceclient.NewResource(assetRpc),
 		FavoriteRpc: favoriteclient.NewFavorite(assetRpc),

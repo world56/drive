@@ -7,14 +7,11 @@ import (
 
 	"common/databases"
 	"common/idgen"
-	interceptorclient "common/interceptor/client"
 	rabbitmq "common/rabbitmq"
 	"common/rdb"
-	statsclient "stats/rpc/client/stats"
 
 	"github.com/redis/go-redis/v9"
 	"github.com/zeromicro/go-zero/core/logx"
-	"github.com/zeromicro/go-zero/zrpc"
 	"gorm.io/gorm"
 )
 
@@ -23,7 +20,6 @@ type ServiceContext struct {
 	DB       *gorm.DB
 	Redis    *redis.Client
 	RabbitMQ *rabbitmq.Client
-	StatsRpc statsclient.Stats
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -34,18 +30,16 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	db, err := databases.InitPostgresSQL(c.PostgresDSN)
 	logx.Must(err)
 
-	mq, err := rabbitmq.Open(c.RabbitMqUrl, "asset", []rabbitmq.Binding{
-		{Kind: "direct", Exchange: "log", Queue: "create", RoutingKey: "create"},
+	mq, err := rabbitmq.Open(c.RabbitMqUrl, "auth", []rabbitmq.Binding{
+		{Kind: "direct", Exchange: "log", Queue: "log-create", RoutingKey: "log-create"},
+		{Kind: "direct", Exchange: "stats", Queue: "stats-access", RoutingKey: "stats-access"},
 	})
 	logx.Must(err)
-
-	statsCli := zrpc.MustNewClient(c.StatsRpc, zrpc.WithUnaryClientInterceptor(interceptorclient.UnaryUser))
 
 	return &ServiceContext{
 		Config:   c,
 		RabbitMQ: mq,
 		DB:       db,
 		Redis:    redis,
-		StatsRpc: statsclient.NewStats(statsCli),
 	}
 }

@@ -21,7 +21,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 
-	statsclient "stats/rpc/client/stats"
+	statspb "stats/rpc/pb"
 )
 
 type UpdateResourceLogic struct {
@@ -65,8 +65,8 @@ func (l *UpdateResourceLogic) UpdateResource(in *pb.UpdateResourceReq) (*emptypb
 	var updated model.Resource
 	if err := db.Where("id = ?", in.Id).First(&updated).Error; err == nil {
 		l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-			RoutingKey:  "create",
 			Exchange:    "log",
+			RoutingKey:  "log-create",
 			ContentType: "application/protobuf",
 			Message: &authpb.CreateLogReq{
 				CreateTime: time.Now().UnixMilli(),
@@ -138,14 +138,17 @@ func (l *UpdateResourceLogic) UpdateResourceStatus(
 	for k, v := range counts {
 		count[int32(k)] = v
 	}
-	go func() {
-		if _, err := l.svcCtx.StatsRpc.UpdateStorageCount(context.Background(), &statsclient.UpdateResourceReq{
+	pubCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	l.svcCtx.RabbitMQ.Publish(pubCtx, rabbitmq.PublishOptions{
+		Exchange:    "stats",
+		RoutingKey:  "stats-count",
+		ContentType: "application/protobuf",
+		Message: &statspb.UpdateResourceReq{
 			Calculation: CALC,
 			Count:       count,
-		}); err != nil {
-			l.Errorf("update storage count: %v", err)
-		}
-	}()
+		},
+	})
 	return resources, nil
 }
 

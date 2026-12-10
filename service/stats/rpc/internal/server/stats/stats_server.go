@@ -24,11 +24,6 @@ func NewStatsServer(svcCtx *svc.ServiceContext) *StatsServer {
 	}
 }
 
-func (s *StatsServer) GetStorage(ctx context.Context, in *emptypb.Empty) (*pb.GetStorageResp, error) {
-	l := statslogic.NewGetStorageLogic(ctx, s.svcCtx)
-	return l.GetStorage(in)
-}
-
 func (s *StatsServer) GetAccessTrends(ctx context.Context, in *emptypb.Empty) (*pb.GetAccessTrendsResp, error) {
 	l := statslogic.NewGetAccessTrendsLogic(ctx, s.svcCtx)
 	return l.GetAccessTrends(in)
@@ -37,16 +32,6 @@ func (s *StatsServer) GetAccessTrends(ctx context.Context, in *emptypb.Empty) (*
 func (s *StatsServer) GetHot(ctx context.Context, in *emptypb.Empty) (*pb.GetHotResp, error) {
 	l := statslogic.NewGetHotLogic(ctx, s.svcCtx)
 	return l.GetHot(in)
-}
-
-func (s *StatsServer) GetRecently(ctx context.Context, in *emptypb.Empty) (*pb.GetResourceResp, error) {
-	l := statslogic.NewGetRecentlyLogic(ctx, s.svcCtx)
-	return l.GetRecently(in)
-}
-
-func (s *StatsServer) GetFavorite(ctx context.Context, in *emptypb.Empty) (*pb.GetResourceResp, error) {
-	l := statslogic.NewGetFavoriteLogic(ctx, s.svcCtx)
-	return l.GetFavorite(in)
 }
 
 func (s *StatsServer) UpdateHot(ctx context.Context, in *pb.UpdateHotReq) (*emptypb.Empty, error) {

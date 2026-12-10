@@ -46,10 +46,7 @@ COPY --from=builder --chown=app:app /out/mq /app/mq/mq
 COPY --chown=app:app service/asset/mq/etc/asset.yaml /app/mq/etc/asset.yaml
 COPY --chown=app:app deploy/container/start.sh /app/start.sh
 RUN chmod 755 /app/start.sh \
-    && sed -i \
-        -e 's#127.0.0.1:2011#auth:2011#' \
-        -e 's#127.0.0.1:2031#stats:2031#' \
-        /app/rpc/etc/asset.yaml /app/mq/etc/asset.yaml
+    && sed -i 's#127.0.0.1:2011#auth:2011#' /app/api/etc/asset-api.yaml
 
 USER app
 WORKDIR /app

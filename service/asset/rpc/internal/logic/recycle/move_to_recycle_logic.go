@@ -60,8 +60,8 @@ func (l *MoveToRecycleLogic) MoveToRecycle(in *pb.UpdateRecyclesReq) (*emptypb.E
 	}
 
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-		RoutingKey:  "create",
 		Exchange:    "log",
+		RoutingKey:  "log-create",
 		ContentType: "application/protobuf",
 		Message: &authpb.CreateLogReq{
 			OperatorId: user.Id,

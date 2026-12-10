@@ -1,0 +1,4 @@
+Name: stats.mq
+
+RedisUrl: "${REDIS_URL}"
+RabbitMqUrl: "${RABBITMQ_URL}"

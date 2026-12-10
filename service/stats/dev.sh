@@ -21,7 +21,7 @@ set +a
 
 cleanup() {
   echo ""
-  echo "正在停止 api / rpc ..."
+  echo "正在停止 api / rpc / mq ..."
   kill 0 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
@@ -29,8 +29,11 @@ trap cleanup EXIT INT TERM
 echo "==> 启动 stats-rpc (air) ..."
 (cd "$ROOT/rpc" && air -c .air.toml) &
 
+echo "==> 启动 stats-mq (air) ..."
+(cd "$ROOT/mq" && air -c .air.toml) &
+
 echo "==> 启动 stats-api (air) ..."
 (cd "$ROOT/api" && air -c .air.toml) &
 
-echo "rpc / api 已在后台热重载运行，Ctrl+C 同时退出"
+echo "rpc / mq / api 已在后台热重载运行，Ctrl+C 同时退出"
 wait

@@ -23,7 +23,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	logx.Must(err)
 
 	mq, err := rabbitmq.Open(c.RabbitMqUrl, "storage-mq", []rabbitmq.Binding{
-		{Kind: "direct", Exchange: "resource", Queue: "remove", RoutingKey: "remove"},
+		{Kind: "direct", Exchange: "resource", Queue: "resource-remove", RoutingKey: "resource-remove"},
 	})
 	logx.Must(err)
 

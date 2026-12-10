@@ -16,13 +16,13 @@ func Start(ctx context.Context, svcCtx *svc.ServiceContext) error {
 	g, _ := errgroup.WithContext(ctx)
 
 	g.Go(func() error {
-		log.Printf("mq consumer starting: upload")
-		return svcCtx.RabbitMQ.Serve("upload", "asset-resource-upload", upload.Consume)
+		log.Printf("mq consumer starting: resource-upload")
+		return svcCtx.RabbitMQ.Serve("resource-upload", "asset-resource-upload", upload.Consume)
 	})
 
 	g.Go(func() error {
-		log.Printf("mq consumer starting: count")
-		return svcCtx.RabbitMQ.Serve("count", "asset-resource-count", count.Consume)
+		log.Printf("mq consumer starting: resource-count")
+		return svcCtx.RabbitMQ.Serve("resource-count", "asset-resource-count", count.Consume)
 	})
 
 	return g.Wait()

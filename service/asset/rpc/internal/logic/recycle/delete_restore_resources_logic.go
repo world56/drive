@@ -82,8 +82,8 @@ func (l *DeleteRestoreResourcesLogic) DeleteRestoreResources(in *pb.UpdateRecycl
 	}
 
 	l.svcCtx.RabbitMQ.Publish(l.ctx, mq.PublishOptions{
-		RoutingKey:  "create",
 		Exchange:    "log",
+		RoutingKey:  "log-create",
 		ContentType: "application/protobuf",
 		Message: &authpb.CreateLogReq{
 			OperatorId: user.Id,
@@ -98,8 +98,8 @@ func (l *DeleteRestoreResourcesLogic) DeleteRestoreResources(in *pb.UpdateRecycl
 	}
 
 	l.svcCtx.RabbitMQ.Publish(l.ctx, mq.PublishOptions{
-		RoutingKey:  "remove",
 		Exchange:    "resource",
+		RoutingKey:  "resource-remove",
 		ContentType: "application/protobuf",
 		Headers:     amqp.Table{"UserID": userId},
 		Message:     &storagepb.ObjectNames{IDs: objectNames},

@@ -69,8 +69,8 @@ func (l *UploadResourceLogic) clearFirstChunk(isFirst bool, info writeCache) {
 
 func (l *UploadResourceLogic) publishUpload(userID string, info writeCache) {
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-		RoutingKey:  "upload",
 		Exchange:    "resource",
+		RoutingKey:  "resource-upload",
 		ContentType: "application/protobuf",
 		Headers:     amqp.Table{"UserID": userID},
 		Message: &assetpb.CreateResourceReq{

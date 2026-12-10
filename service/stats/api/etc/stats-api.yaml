@@ -2,7 +2,19 @@ Name: stats.api
 Host: 0.0.0.0
 Port: 2003
 
+RedisUrl: "${REDIS_URL}"
+
 StatsRpc:
   Endpoints:
     - 127.0.0.1:2031
+  NonBlock: true
+
+AssetRpc:
+  Endpoints:
+    - 127.0.0.1:2021
+  NonBlock: true
+
+StorageRpc:
+  Endpoints:
+    - 127.0.0.1:8081
   NonBlock: true

@@ -31,7 +31,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	logx.Must(err)
 
 	mq, err := rabbitmq.Open(c.RabbitMqUrl, "auth-mq", []rabbitmq.Binding{
-		{Kind: "direct", Exchange: "log", Queue: "create", RoutingKey: "create"},
+		{Kind: "direct", Exchange: "log", Queue: "log-create", RoutingKey: "log-create"},
 	})
 	logx.Must(err)
 

@@ -41,8 +41,7 @@ COPY --chown=app:app service/auth/rpc/etc/auth.yaml /app/rpc/etc/auth.yaml
 COPY --from=builder --chown=app:app /out/mq /app/mq/mq
 COPY --chown=app:app service/auth/mq/etc/auth.yaml /app/mq/etc/auth.yaml
 COPY --chown=app:app deploy/container/start.sh /app/start.sh
-RUN chmod 755 /app/start.sh \
-    && sed -i 's#127.0.0.1:2031#stats:2031#' /app/rpc/etc/auth.yaml
+RUN chmod 755 /app/start.sh
 
 USER app
 WORKDIR /app

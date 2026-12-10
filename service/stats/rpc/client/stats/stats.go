@@ -16,21 +16,15 @@ import (
 type (
 	AccessItem          = pb.AccessItem
 	HotItem             = pb.HotItem
-	ResourceItem        = pb.ResourceItem
 	UpdateAccessReq     = pb.UpdateAccessReq
 	UpdateHotReq        = pb.UpdateHotReq
 	UpdateResourceReq   = pb.UpdateResourceReq
-	GetStorageResp      = pb.GetStorageResp
 	GetAccessTrendsResp = pb.GetAccessTrendsResp
 	GetHotResp          = pb.GetHotResp
-	GetResourceResp     = pb.GetResourceResp
 
 	Stats interface {
-		GetStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetStorageResp, error)
 		GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error)
 		GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error)
-		GetRecently(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error)
-		GetFavorite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error)
 		UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
 		UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
 		UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -47,11 +41,6 @@ func NewStats(cli zrpc.Client) Stats {
 	}
 }
 
-func (m *defaultStats) GetStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetStorageResp, error) {
-	client := pb.NewStatsClient(m.cli.Conn())
-	return client.GetStorage(ctx, in, opts...)
-}
-
 func (m *defaultStats) GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error) {
 	client := pb.NewStatsClient(m.cli.Conn())
 	return client.GetAccessTrends(ctx, in, opts...)
@@ -60,16 +49,6 @@ func (m *defaultStats) GetAccessTrends(ctx context.Context, in *emptypb.Empty, o
 func (m *defaultStats) GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error) {
 	client := pb.NewStatsClient(m.cli.Conn())
 	return client.GetHot(ctx, in, opts...)
-}
-
-func (m *defaultStats) GetRecently(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error) {
-	client := pb.NewStatsClient(m.cli.Conn())
-	return client.GetRecently(ctx, in, opts...)
-}
-
-func (m *defaultStats) GetFavorite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error) {
-	client := pb.NewStatsClient(m.cli.Conn())
-	return client.GetFavorite(ctx, in, opts...)
 }
 
 func (m *defaultStats) UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {

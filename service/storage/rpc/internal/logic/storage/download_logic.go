@@ -41,16 +41,16 @@ func (l *DownloadLogic) Download(in *pb.DownloadReq) (*pb.DownloadResp, error) {
 
 	userID := ctxdata.UserID(l.ctx)
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-		RoutingKey:  "count",
 		Exchange:    "resource",
+		RoutingKey:  "resource-count",
 		ContentType: "application/protobuf",
 		Headers:     amqp.Table{"UserID": userID},
 		Message:     &assetpb.UpdateResourceDownloadCountReq{Id: in.Id},
 	})
 
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
-		RoutingKey:  "create",
 		Exchange:    "log",
+		RoutingKey:  "log-create",
 		ContentType: "application/protobuf",
 		Message: &authpb.CreateLogReq{
 			CreateTime: time.Now().UnixMilli(),

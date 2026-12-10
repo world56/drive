@@ -3,8 +3,3 @@ Name: asset.mq
 PostgresDSN: "${POSTGRES_DSN}"
 RedisUrl: "${REDIS_URL}"
 RabbitMqUrl: "${RABBITMQ_URL}"
-
-StatsRpc:
-  Endpoints:
-    - 127.0.0.1:2031
-  NonBlock: true

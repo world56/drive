@@ -18,7 +18,7 @@ import (
 	"common/idgen"
 	rabbitmq "common/rabbitmq"
 	utils "common/utils/jsonstring"
-	statsclient "stats/rpc/client/stats"
+	statspb "stats/rpc/pb"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -99,17 +99,18 @@ func (l *UploadConsumer) CreateResource(c context.Context, req *pb.CreateResourc
 		}
 		err := l.svcCtx.DB.WithContext(c).Create(resource).Error
 		if err == nil {
-			go func() {
-				if _, err := l.svcCtx.StatsRpc.UpdateStorageCount(context.Background(), &statsclient.UpdateResourceReq{
+			l.svcCtx.RabbitMQ.Publish(c, rabbitmq.PublishOptions{
+				Exchange:    "stats",
+				RoutingKey:  "stats-count",
+				ContentType: "application/protobuf",
+				Message: &statspb.UpdateResourceReq{
 					Calculation: "ADD",
 					Count:       map[int32]int32{int32(resourceType): 1},
-				}); err != nil {
-					logx.Errorf("update storage count: %v", err)
-				}
-			}()
+				},
+			})
 			l.svcCtx.RabbitMQ.Publish(c, rabbitmq.PublishOptions{
-				RoutingKey:  "create",
 				Exchange:    "log",
+				RoutingKey:  "log-create",
 				ContentType: "application/protobuf",
 				Message: &authpb.CreateLogReq{
 					OperatorId: creatorID,

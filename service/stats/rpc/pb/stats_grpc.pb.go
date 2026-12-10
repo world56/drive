@@ -20,11 +20,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Stats_GetStorage_FullMethodName         = "/stats.Stats/GetStorage"
 	Stats_GetAccessTrends_FullMethodName    = "/stats.Stats/GetAccessTrends"
 	Stats_GetHot_FullMethodName             = "/stats.Stats/GetHot"
-	Stats_GetRecently_FullMethodName        = "/stats.Stats/GetRecently"
-	Stats_GetFavorite_FullMethodName        = "/stats.Stats/GetFavorite"
 	Stats_UpdateHot_FullMethodName          = "/stats.Stats/UpdateHot"
 	Stats_UpdateAccess_FullMethodName       = "/stats.Stats/UpdateAccess"
 	Stats_UpdateStorageCount_FullMethodName = "/stats.Stats/UpdateStorageCount"
@@ -34,11 +31,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StatsClient interface {
-	GetStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetStorageResp, error)
 	GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error)
 	GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error)
-	GetRecently(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error)
-	GetFavorite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error)
 	UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -50,16 +44,6 @@ type statsClient struct {
 
 func NewStatsClient(cc grpc.ClientConnInterface) StatsClient {
 	return &statsClient{cc}
-}
-
-func (c *statsClient) GetStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetStorageResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetStorageResp)
-	err := c.cc.Invoke(ctx, Stats_GetStorage_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *statsClient) GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error) {
@@ -76,26 +60,6 @@ func (c *statsClient) GetHot(ctx context.Context, in *emptypb.Empty, opts ...grp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetHotResp)
 	err := c.cc.Invoke(ctx, Stats_GetHot_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *statsClient) GetRecently(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetResourceResp)
-	err := c.cc.Invoke(ctx, Stats_GetRecently_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *statsClient) GetFavorite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetResourceResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetResourceResp)
-	err := c.cc.Invoke(ctx, Stats_GetFavorite_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -136,11 +100,8 @@ func (c *statsClient) UpdateStorageCount(ctx context.Context, in *UpdateResource
 // All implementations must embed UnimplementedStatsServer
 // for forward compatibility.
 type StatsServer interface {
-	GetStorage(context.Context, *emptypb.Empty) (*GetStorageResp, error)
 	GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error)
 	GetHot(context.Context, *emptypb.Empty) (*GetHotResp, error)
-	GetRecently(context.Context, *emptypb.Empty) (*GetResourceResp, error)
-	GetFavorite(context.Context, *emptypb.Empty) (*GetResourceResp, error)
 	UpdateHot(context.Context, *UpdateHotReq) (*emptypb.Empty, error)
 	UpdateAccess(context.Context, *UpdateAccessReq) (*emptypb.Empty, error)
 	UpdateStorageCount(context.Context, *UpdateResourceReq) (*emptypb.Empty, error)
@@ -154,20 +115,11 @@ type StatsServer interface {
 // pointer dereference when methods are called.
 type UnimplementedStatsServer struct{}
 
-func (UnimplementedStatsServer) GetStorage(context.Context, *emptypb.Empty) (*GetStorageResp, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetStorage not implemented")
-}
 func (UnimplementedStatsServer) GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAccessTrends not implemented")
 }
 func (UnimplementedStatsServer) GetHot(context.Context, *emptypb.Empty) (*GetHotResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetHot not implemented")
-}
-func (UnimplementedStatsServer) GetRecently(context.Context, *emptypb.Empty) (*GetResourceResp, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRecently not implemented")
-}
-func (UnimplementedStatsServer) GetFavorite(context.Context, *emptypb.Empty) (*GetResourceResp, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFavorite not implemented")
 }
 func (UnimplementedStatsServer) UpdateHot(context.Context, *UpdateHotReq) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateHot not implemented")
@@ -197,24 +149,6 @@ func RegisterStatsServer(s grpc.ServiceRegistrar, srv StatsServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Stats_ServiceDesc, srv)
-}
-
-func _Stats_GetStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StatsServer).GetStorage(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Stats_GetStorage_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).GetStorage(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _Stats_GetAccessTrends_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -249,42 +183,6 @@ func _Stats_GetHot_Handler(srv interface{}, ctx context.Context, dec func(interf
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StatsServer).GetHot(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Stats_GetRecently_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StatsServer).GetRecently(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Stats_GetRecently_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).GetRecently(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Stats_GetFavorite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StatsServer).GetFavorite(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Stats_GetFavorite_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).GetFavorite(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -351,24 +249,12 @@ var Stats_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*StatsServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GetStorage",
-			Handler:    _Stats_GetStorage_Handler,
-		},
-		{
 			MethodName: "GetAccessTrends",
 			Handler:    _Stats_GetAccessTrends_Handler,
 		},
 		{
 			MethodName: "GetHot",
 			Handler:    _Stats_GetHot_Handler,
-		},
-		{
-			MethodName: "GetRecently",
-			Handler:    _Stats_GetRecently_Handler,
-		},
-		{
-			MethodName: "GetFavorite",
-			Handler:    _Stats_GetFavorite_Handler,
 		},
 		{
 			MethodName: "UpdateHot",

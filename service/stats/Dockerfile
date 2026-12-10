@@ -26,7 +26,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     export GOOS="${TARGETOS:-linux}" GOARCH="${TARGETARCH:-amd64}" \
     && go build -trimpath -ldflags="-s -w" -o /out/api ./api \
-    && go build -trimpath -ldflags="-s -w" -o /out/rpc ./rpc
+    && go build -trimpath -ldflags="-s -w" -o /out/rpc ./rpc \
+    && go build -trimpath -ldflags="-s -w" -o /out/mq ./mq
 
 FROM alpine:3.22
 
@@ -39,14 +40,16 @@ COPY --from=builder --chown=app:app /out/api /app/api/api
 COPY --chown=app:app service/stats/api/etc/stats-api.yaml /app/api/etc/stats-api.yaml
 COPY --from=builder --chown=app:app /out/rpc /app/rpc/rpc
 COPY --chown=app:app service/stats/rpc/etc/stats.yaml /app/rpc/etc/stats.yaml
+COPY --from=builder --chown=app:app /out/mq /app/mq/mq
+COPY --chown=app:app service/stats/mq/etc/stats.yaml /app/mq/etc/stats.yaml
 COPY --chown=app:app deploy/container/start.sh /app/start.sh
 RUN chmod 755 /app/start.sh \
     && sed -i \
         -e 's#127.0.0.1:2021#asset:2021#' \
         -e 's#127.0.0.1:8081#storage:8081#' \
-        /app/rpc/etc/stats.yaml
+        /app/api/etc/stats-api.yaml
 
 USER app
 WORKDIR /app
 EXPOSE 2003 2031
-CMD ["/app/start.sh", "stats.rpc", "/app/rpc/rpc", "/app/rpc/etc/stats.yaml", "-", "-", "-", "stats.api", "/app/api/api", "/app/api/etc/stats-api.yaml"]
+CMD ["/app/start.sh", "stats.rpc", "/app/rpc/rpc", "/app/rpc/etc/stats.yaml", "stats.mq", "/app/mq/mq", "/app/mq/etc/stats.yaml", "stats.api", "/app/api/api", "/app/api/etc/stats-api.yaml"]

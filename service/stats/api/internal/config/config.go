@@ -10,5 +10,8 @@ import (
 
 type Config struct {
 	rest.RestConf
-	StatsRpc zrpc.RpcClientConf
+	RedisUrl   string
+	StatsRpc   zrpc.RpcClientConf
+	AssetRpc   zrpc.RpcClientConf
+	StorageRpc zrpc.RpcClientConf
 }

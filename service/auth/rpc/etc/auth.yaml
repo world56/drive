@@ -5,8 +5,3 @@ PostgresDSN: "${POSTGRES_DSN}"
 RedisUrl: "${REDIS_URL}"
 RabbitMqUrl: "${RABBITMQ_URL}"
 JwtSecret: "${JWT_SECRET}"
-
-StatsRpc:
-  Endpoints:
-    - 127.0.0.1:2031
-  NonBlock: true

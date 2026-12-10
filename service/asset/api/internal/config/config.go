@@ -11,4 +11,5 @@ import (
 type Config struct {
 	rest.RestConf
 	AssetRpc zrpc.RpcClientConf
+	AuthRpc  zrpc.RpcClientConf
 }
