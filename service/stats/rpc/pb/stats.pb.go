@@ -381,13 +381,11 @@ const file_stats_proto_rawDesc = "" +
 	"\x04list\x18\x01 \x03(\v2\x11.stats.AccessItemR\x04list\"0\n" +
 	"\n" +
 	"GetHotResp\x12\"\n" +
-	"\x04list\x18\x01 \x03(\v2\x0e.stats.HotItemR\x04list2\xcf\x02\n" +
-	"\x05Stats\x12G\n" +
-	"\x0fGetAccessTrends\x12\x16.google.protobuf.Empty\x1a\x1a.stats.GetAccessTrendsResp\"\x00\x125\n" +
+	"\x04list\x18\x01 \x03(\v2\x0e.stats.HotItemR\x04list2\xc3\x01\n" +
+	"\x05Stats\x125\n" +
 	"\x06GetHot\x12\x16.google.protobuf.Empty\x1a\x11.stats.GetHotResp\"\x00\x12:\n" +
-	"\tUpdateHot\x12\x13.stats.UpdateHotReq\x1a\x16.google.protobuf.Empty\"\x00\x12@\n" +
-	"\fUpdateAccess\x12\x16.stats.UpdateAccessReq\x1a\x16.google.protobuf.Empty\"\x00\x12H\n" +
-	"\x12UpdateStorageCount\x12\x18.stats.UpdateResourceReq\x1a\x16.google.protobuf.Empty\"\x00B\x06Z\x04./pbb\x06proto3"
+	"\tUpdateHot\x12\x13.stats.UpdateHotReq\x1a\x16.google.protobuf.Empty\"\x00\x12G\n" +
+	"\x0fGetAccessTrends\x12\x16.google.protobuf.Empty\x1a\x1a.stats.GetAccessTrendsResp\"\x00B\x06Z\x04./pbb\x06proto3"
 
 var (
 	file_stats_proto_rawDescOnce sync.Once
@@ -417,18 +415,14 @@ var file_stats_proto_depIdxs = []int32{
 	7, // 0: stats.UpdateResourceReq.count:type_name -> stats.UpdateResourceReq.CountEntry
 	0, // 1: stats.GetAccessTrendsResp.list:type_name -> stats.AccessItem
 	1, // 2: stats.GetHotResp.list:type_name -> stats.HotItem
-	8, // 3: stats.Stats.GetAccessTrends:input_type -> google.protobuf.Empty
-	8, // 4: stats.Stats.GetHot:input_type -> google.protobuf.Empty
-	3, // 5: stats.Stats.UpdateHot:input_type -> stats.UpdateHotReq
-	2, // 6: stats.Stats.UpdateAccess:input_type -> stats.UpdateAccessReq
-	4, // 7: stats.Stats.UpdateStorageCount:input_type -> stats.UpdateResourceReq
+	8, // 3: stats.Stats.GetHot:input_type -> google.protobuf.Empty
+	3, // 4: stats.Stats.UpdateHot:input_type -> stats.UpdateHotReq
+	8, // 5: stats.Stats.GetAccessTrends:input_type -> google.protobuf.Empty
+	6, // 6: stats.Stats.GetHot:output_type -> stats.GetHotResp
+	8, // 7: stats.Stats.UpdateHot:output_type -> google.protobuf.Empty
 	5, // 8: stats.Stats.GetAccessTrends:output_type -> stats.GetAccessTrendsResp
-	6, // 9: stats.Stats.GetHot:output_type -> stats.GetHotResp
-	8, // 10: stats.Stats.UpdateHot:output_type -> google.protobuf.Empty
-	8, // 11: stats.Stats.UpdateAccess:output_type -> google.protobuf.Empty
-	8, // 12: stats.Stats.UpdateStorageCount:output_type -> google.protobuf.Empty
-	8, // [8:13] is the sub-list for method output_type
-	3, // [3:8] is the sub-list for method input_type
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name
 	3, // [3:3] is the sub-list for extension extendee
 	0, // [0:3] is the sub-list for field type_name

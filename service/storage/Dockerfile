@@ -44,8 +44,7 @@ COPY --from=builder --chown=app:app /out/mq /app/mq/mq
 COPY --chown=app:app service/storage/mq/etc/storage.yaml /app/mq/etc/storage.yaml
 COPY --chown=app:app deploy/container/start.sh /app/start.sh
 RUN chmod 755 /app/start.sh \
-    && sed -i 's#127.0.0.1:2021#asset:2021#' \
-        /app/api/etc/storage-api.yaml /app/rpc/etc/storage.yaml
+    && sed -i 's#127.0.0.1:2021#asset:2021#' /app/api/etc/storage-api.yaml
 
 USER app
 WORKDIR /app

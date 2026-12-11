@@ -12,6 +12,7 @@ import (
 	"common/ctxdata"
 	rabbitmq "common/rabbitmq"
 	utils "common/utils/jsonstring"
+	statspb "stats/rpc/pb"
 
 	"google.golang.org/protobuf/types/known/emptypb"
 	"gorm.io/gorm"
@@ -64,6 +65,15 @@ func (l *CreateFolderLogic) CreateFolder(in *pb.CreateFolderReq) (*emptypb.Empty
 		return nil, err
 	}
 
+	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
+		Exchange:    "stats",
+		RoutingKey:  "stats-count",
+		ContentType: "application/protobuf",
+		Message: &statspb.UpdateResourceReq{
+			Calculation: "ADD",
+			Count:       map[int32]int32{int32(enum.ResourceTypeFolder): 1},
+		},
+	})
 	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
 		Exchange:    "log",
 		RoutingKey:  "log-create",

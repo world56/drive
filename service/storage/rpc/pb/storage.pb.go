@@ -82,6 +82,7 @@ func (x *SpaceUsage) GetUsed() int64 {
 	return 0
 }
 
+// ObjectNames 仅作 MQ 消息体（resource-remove），不再暴露为 RPC。
 type ObjectNames struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	IDs           []string               `protobuf:"bytes,1,rep,name=IDs,proto3" json:"IDs,omitempty"`
@@ -126,102 +127,6 @@ func (x *ObjectNames) GetIDs() []string {
 	return nil
 }
 
-type DownloadReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DownloadReq) Reset() {
-	*x = DownloadReq{}
-	mi := &file_storage_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DownloadReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DownloadReq) ProtoMessage() {}
-
-func (x *DownloadReq) ProtoReflect() protoreflect.Message {
-	mi := &file_storage_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DownloadReq.ProtoReflect.Descriptor instead.
-func (*DownloadReq) Descriptor() ([]byte, []int) {
-	return file_storage_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *DownloadReq) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-type DownloadResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ObjectName    string                 `protobuf:"bytes,1,opt,name=object_name,json=objectName,proto3" json:"object_name,omitempty"`
-	FullName      string                 `protobuf:"bytes,2,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DownloadResp) Reset() {
-	*x = DownloadResp{}
-	mi := &file_storage_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DownloadResp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DownloadResp) ProtoMessage() {}
-
-func (x *DownloadResp) ProtoReflect() protoreflect.Message {
-	mi := &file_storage_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DownloadResp.ProtoReflect.Descriptor instead.
-func (*DownloadResp) Descriptor() ([]byte, []int) {
-	return file_storage_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *DownloadResp) GetObjectName() string {
-	if x != nil {
-		return x.ObjectName
-	}
-	return ""
-}
-
-func (x *DownloadResp) GetFullName() string {
-	if x != nil {
-		return x.FullName
-	}
-	return ""
-}
-
 var File_storage_proto protoreflect.FileDescriptor
 
 const file_storage_proto_rawDesc = "" +
@@ -233,17 +138,9 @@ const file_storage_proto_rawDesc = "" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04used\x18\x03 \x01(\x03R\x04used\"\x1f\n" +
 	"\vObjectNames\x12\x10\n" +
-	"\x03IDs\x18\x01 \x03(\tR\x03IDs\"\x1d\n" +
-	"\vDownloadReq\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\"L\n" +
-	"\fDownloadResp\x12\x1f\n" +
-	"\vobject_name\x18\x01 \x01(\tR\n" +
-	"objectName\x12\x1b\n" +
-	"\tfull_name\x18\x02 \x01(\tR\bfullName2\xc7\x01\n" +
+	"\x03IDs\x18\x01 \x03(\tR\x03IDs2I\n" +
 	"\aStorage\x12>\n" +
-	"\rGetSpaceUsage\x12\x16.google.protobuf.Empty\x1a\x13.storage.SpaceUsage\"\x00\x12A\n" +
-	"\x0fRemoveResources\x12\x14.storage.ObjectNames\x1a\x16.google.protobuf.Empty\"\x00\x129\n" +
-	"\bDownload\x12\x14.storage.DownloadReq\x1a\x15.storage.DownloadResp\"\x00B\x06Z\x04./pbb\x06proto3"
+	"\rGetSpaceUsage\x12\x16.google.protobuf.Empty\x1a\x13.storage.SpaceUsage\"\x00B\x06Z\x04./pbb\x06proto3"
 
 var (
 	file_storage_proto_rawDescOnce sync.Once
@@ -257,23 +154,17 @@ func file_storage_proto_rawDescGZIP() []byte {
 	return file_storage_proto_rawDescData
 }
 
-var file_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_storage_proto_goTypes = []any{
 	(*SpaceUsage)(nil),    // 0: storage.SpaceUsage
 	(*ObjectNames)(nil),   // 1: storage.ObjectNames
-	(*DownloadReq)(nil),   // 2: storage.DownloadReq
-	(*DownloadResp)(nil),  // 3: storage.DownloadResp
-	(*emptypb.Empty)(nil), // 4: google.protobuf.Empty
+	(*emptypb.Empty)(nil), // 2: google.protobuf.Empty
 }
 var file_storage_proto_depIdxs = []int32{
-	4, // 0: storage.Storage.GetSpaceUsage:input_type -> google.protobuf.Empty
-	1, // 1: storage.Storage.RemoveResources:input_type -> storage.ObjectNames
-	2, // 2: storage.Storage.Download:input_type -> storage.DownloadReq
-	0, // 3: storage.Storage.GetSpaceUsage:output_type -> storage.SpaceUsage
-	4, // 4: storage.Storage.RemoveResources:output_type -> google.protobuf.Empty
-	3, // 5: storage.Storage.Download:output_type -> storage.DownloadResp
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	2, // 0: storage.Storage.GetSpaceUsage:input_type -> google.protobuf.Empty
+	0, // 1: storage.Storage.GetSpaceUsage:output_type -> storage.SpaceUsage
+	1, // [1:2] is the sub-list for method output_type
+	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -290,7 +181,7 @@ func file_storage_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_storage_proto_rawDesc), len(file_storage_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -26,8 +26,6 @@ type (
 		GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error)
 		GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error)
 		UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
-		UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
-		UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	}
 
 	defaultStats struct {
@@ -54,14 +52,4 @@ func (m *defaultStats) GetHot(ctx context.Context, in *emptypb.Empty, opts ...gr
 func (m *defaultStats) UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	client := pb.NewStatsClient(m.cli.Conn())
 	return client.UpdateHot(ctx, in, opts...)
-}
-
-func (m *defaultStats) UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	client := pb.NewStatsClient(m.cli.Conn())
-	return client.UpdateAccess(ctx, in, opts...)
-}
-
-func (m *defaultStats) UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	client := pb.NewStatsClient(m.cli.Conn())
-	return client.UpdateStorageCount(ctx, in, opts...)
 }

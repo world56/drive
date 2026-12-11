@@ -16,7 +16,6 @@ message ResourceInfo {
   optional string remark         = 8;
   optional int64  count          = 9;
   string          creator_id     = 10;
-  optional string creator_name   = 11;
   string          create_time    = 12;
   optional string object_name    = 13;
   optional int32  favorite       = 14;

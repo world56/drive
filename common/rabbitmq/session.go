@@ -16,6 +16,7 @@ var (
 )
 
 const maxRetry = 5
+const publishTimeout = 3 * time.Second
 
 type Binding struct {
 	Kind       string
@@ -130,7 +131,9 @@ func retries(headers amqp.Table) int {
 }
 
 func (c *Client) Publish(ctx context.Context, opt PublishOptions) {
-	if err := c.send(ctx, opt); err != nil {
+	pubCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), publishTimeout)
+	defer cancel()
+	if err := c.send(pubCtx, opt); err != nil {
 		log.Printf("mq publish %s/%s: %v", opt.Exchange, opt.RoutingKey, err)
 	}
 }

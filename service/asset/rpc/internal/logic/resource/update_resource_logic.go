@@ -138,9 +138,7 @@ func (l *UpdateResourceLogic) UpdateResourceStatus(
 	for k, v := range counts {
 		count[int32(k)] = v
 	}
-	pubCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
-	l.svcCtx.RabbitMQ.Publish(pubCtx, rabbitmq.PublishOptions{
+	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
 		Exchange:    "stats",
 		RoutingKey:  "stats-count",
 		ContentType: "application/protobuf",

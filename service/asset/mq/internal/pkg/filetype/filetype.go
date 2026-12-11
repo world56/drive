@@ -1,6 +1,10 @@
 package filetype
 
-import "asset/mq/internal/enum"
+import (
+	"strings"
+
+	"asset/mq/internal/enum"
+)
 
 var video = []string{"mp4", "rmvb", "avi", "mkv", "mpg", "mpeg", "3gp"}
 
@@ -48,7 +52,7 @@ var SuffixType = merge(
 )
 
 func DetectBySuffix(suffix string) enum.ResourceType {
-	if typ, ok := SuffixType[suffix]; ok {
+	if typ, ok := SuffixType[strings.ToLower(suffix)]; ok {
 		return typ
 	}
 	return enum.ResourceTypeOther

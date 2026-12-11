@@ -39,7 +39,5 @@ message GetHotResp {
 service Stats {
   rpc GetHot (google.protobuf.Empty) returns (GetHotResp) {}
   rpc UpdateHot(UpdateHotReq) returns (google.protobuf.Empty) {}
-  rpc UpdateAccess(UpdateAccessReq) returns (google.protobuf.Empty) {}
-  rpc UpdateStorageCount(UpdateResourceReq) returns(google.protobuf.Empty) {}
   rpc GetAccessTrends (google.protobuf.Empty) returns (GetAccessTrendsResp) {}
 }

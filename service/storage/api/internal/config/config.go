@@ -10,8 +10,7 @@ import (
 
 type Config struct {
 	rest.RestConf
-	AssetRpc   zrpc.RpcClientConf
-	StorageRpc zrpc.RpcClientConf
+	AssetRpc zrpc.RpcClientConf
 
 	RedisUrl    string
 	RabbitMqUrl string

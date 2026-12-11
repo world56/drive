@@ -25,6 +25,8 @@ const columns: TableProps["columns"] = [
   },
 ];
 
+const y = 494;
+
 /**
  * @name Recently 最近上传、收藏
  */
@@ -37,18 +39,18 @@ const Recently = () => {
     <div className={styles.recently}>
       <Container title="近期上传" loading={loading}>
         <Table
+          scroll={{ y }}
           columns={columns}
           pagination={false}
-          scroll={{ y: 476.5 }}
           rowKey={DB_PRIMARY_KEY}
           dataSource={data?.[1]?.list}
         />
       </Container>
       <Container title="收藏排行" loading={loading}>
         <Table
+          scroll={{ y }}
           columns={columns}
           pagination={false}
-          scroll={{ y: 476.5 }}
           rowKey={DB_PRIMARY_KEY}
           dataSource={data?.[0]?.list}
         />

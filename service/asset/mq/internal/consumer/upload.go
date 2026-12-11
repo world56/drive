@@ -186,6 +186,15 @@ func (l *UploadConsumer) createFolder(c context.Context, parentId *int64, name s
 
 	err := db.Create(&folder).Error
 	if err == nil {
+		l.svcCtx.RabbitMQ.Publish(c, rabbitmq.PublishOptions{
+			Exchange:    "stats",
+			RoutingKey:  "stats-count",
+			ContentType: "application/protobuf",
+			Message: &statspb.UpdateResourceReq{
+				Calculation: "ADD",
+				Count:       map[int32]int32{int32(enum.ResourceTypeFolder): 1},
+			},
+		})
 		return folder.Id, nil
 	}
 	if !databases.IsUniqueViolation(err) {

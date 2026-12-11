@@ -29,13 +29,3 @@ func (s *StorageServer) GetSpaceUsage(ctx context.Context, in *emptypb.Empty) (*
 	l := storagelogic.NewGetSpaceUsageLogic(ctx, s.svcCtx)
 	return l.GetSpaceUsage(in)
 }
-
-func (s *StorageServer) RemoveResources(ctx context.Context, in *pb.ObjectNames) (*emptypb.Empty, error) {
-	l := storagelogic.NewRemoveResourcesLogic(ctx, s.svcCtx)
-	return l.RemoveResources(in)
-}
-
-func (s *StorageServer) Download(ctx context.Context, in *pb.DownloadReq) (*pb.DownloadResp, error) {
-	l := storagelogic.NewDownloadLogic(ctx, s.svcCtx)
-	return l.Download(in)
-}

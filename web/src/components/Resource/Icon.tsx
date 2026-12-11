@@ -12,6 +12,7 @@ import ICON_VIDEO from "@/assets/file_video.svg";
 import ICON_PACKAGE from "@/assets/file_package.svg";
 
 import { ENUM_RESOURCE } from "@/enum/resource";
+import { ICON_THRESHOLD, PREVIEW_RESOURCE } from "@/config/resource";
 
 import type { TypeResource } from "@/interface/resource";
 
@@ -133,7 +134,8 @@ export function getFileSuffixIcon(type?: string) {
 
 interface TypeResourceIconProps
   extends Pick<TypeResource.DTO, "type" | "suffix">,
-  Partial<Record<"width" | "height", number | string>> {
+    Partial<Pick<TypeResource.DTO, "size">>,
+    Partial<Record<"width" | "height", number | string>> {
   /** @param path 图片缩略图地址，由调用方拼好 */
   path?: string;
   style?: React.CSSProperties;
@@ -141,16 +143,35 @@ interface TypeResourceIconProps
 }
 
 /**
+ * @name showImageThumbnail 可预览且体积在阈值内时，直接用原图当缩略图
+ */
+export function showImageThumbnail({
+  path,
+  size,
+  suffix,
+}: Pick<TypeResourceIconProps, "path" | "size" | "suffix">) {
+  if (!path || !suffix || size == null || size <= 0 || size > ICON_THRESHOLD) {
+    return false;
+  }
+  return PREVIEW_RESOURCE.IMAGE.includes(suffix.toLowerCase());
+}
+
+/**
  * @name getResourceIcon 获取文件图标
  */
-function getResourceIcon({ path, type, suffix }: TypeResourceIconProps) {
+function getResourceIcon({
+  path,
+  type,
+  size,
+  suffix,
+}: TypeResourceIconProps) {
   if (type === ENUM_RESOURCE.TYPE.FOLDER) {
     return ICON_FOLDER;
-  } else if (type === ENUM_RESOURCE.TYPE.IMAGE && path) {
-    return path;
-  } else {
-    return getFileSuffixIcon(suffix);
   }
+  if (showImageThumbnail({ path, size, suffix })) {
+    return path!;
+  }
+  return getFileSuffixIcon(suffix);
 }
 
 /**

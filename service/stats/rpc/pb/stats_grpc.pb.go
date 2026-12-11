@@ -20,22 +20,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Stats_GetAccessTrends_FullMethodName    = "/stats.Stats/GetAccessTrends"
-	Stats_GetHot_FullMethodName             = "/stats.Stats/GetHot"
-	Stats_UpdateHot_FullMethodName          = "/stats.Stats/UpdateHot"
-	Stats_UpdateAccess_FullMethodName       = "/stats.Stats/UpdateAccess"
-	Stats_UpdateStorageCount_FullMethodName = "/stats.Stats/UpdateStorageCount"
+	Stats_GetHot_FullMethodName          = "/stats.Stats/GetHot"
+	Stats_UpdateHot_FullMethodName       = "/stats.Stats/UpdateHot"
+	Stats_GetAccessTrends_FullMethodName = "/stats.Stats/GetAccessTrends"
 )
 
 // StatsClient is the client API for Stats service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StatsClient interface {
-	GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error)
 	GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error)
 	UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error)
 }
 
 type statsClient struct {
@@ -44,16 +40,6 @@ type statsClient struct {
 
 func NewStatsClient(cc grpc.ClientConnInterface) StatsClient {
 	return &statsClient{cc}
-}
-
-func (c *statsClient) GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetAccessTrendsResp)
-	err := c.cc.Invoke(ctx, Stats_GetAccessTrends_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *statsClient) GetHot(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetHotResp, error) {
@@ -76,20 +62,10 @@ func (c *statsClient) UpdateHot(ctx context.Context, in *UpdateHotReq, opts ...g
 	return out, nil
 }
 
-func (c *statsClient) UpdateAccess(ctx context.Context, in *UpdateAccessReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *statsClient) GetAccessTrends(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetAccessTrendsResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, Stats_UpdateAccess_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *statsClient) UpdateStorageCount(ctx context.Context, in *UpdateResourceReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, Stats_UpdateStorageCount_FullMethodName, in, out, cOpts...)
+	out := new(GetAccessTrendsResp)
+	err := c.cc.Invoke(ctx, Stats_GetAccessTrends_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -100,11 +76,9 @@ func (c *statsClient) UpdateStorageCount(ctx context.Context, in *UpdateResource
 // All implementations must embed UnimplementedStatsServer
 // for forward compatibility.
 type StatsServer interface {
-	GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error)
 	GetHot(context.Context, *emptypb.Empty) (*GetHotResp, error)
 	UpdateHot(context.Context, *UpdateHotReq) (*emptypb.Empty, error)
-	UpdateAccess(context.Context, *UpdateAccessReq) (*emptypb.Empty, error)
-	UpdateStorageCount(context.Context, *UpdateResourceReq) (*emptypb.Empty, error)
+	GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error)
 	mustEmbedUnimplementedStatsServer()
 }
 
@@ -115,20 +89,14 @@ type StatsServer interface {
 // pointer dereference when methods are called.
 type UnimplementedStatsServer struct{}
 
-func (UnimplementedStatsServer) GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAccessTrends not implemented")
-}
 func (UnimplementedStatsServer) GetHot(context.Context, *emptypb.Empty) (*GetHotResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetHot not implemented")
 }
 func (UnimplementedStatsServer) UpdateHot(context.Context, *UpdateHotReq) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateHot not implemented")
 }
-func (UnimplementedStatsServer) UpdateAccess(context.Context, *UpdateAccessReq) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateAccess not implemented")
-}
-func (UnimplementedStatsServer) UpdateStorageCount(context.Context, *UpdateResourceReq) (*emptypb.Empty, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateStorageCount not implemented")
+func (UnimplementedStatsServer) GetAccessTrends(context.Context, *emptypb.Empty) (*GetAccessTrendsResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAccessTrends not implemented")
 }
 func (UnimplementedStatsServer) mustEmbedUnimplementedStatsServer() {}
 func (UnimplementedStatsServer) testEmbeddedByValue()               {}
@@ -149,24 +117,6 @@ func RegisterStatsServer(s grpc.ServiceRegistrar, srv StatsServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Stats_ServiceDesc, srv)
-}
-
-func _Stats_GetAccessTrends_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StatsServer).GetAccessTrends(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Stats_GetAccessTrends_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).GetAccessTrends(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _Stats_GetHot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -205,38 +155,20 @@ func _Stats_UpdateHot_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Stats_UpdateAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateAccessReq)
+func _Stats_GetAccessTrends_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(StatsServer).UpdateAccess(ctx, in)
+		return srv.(StatsServer).GetAccessTrends(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Stats_UpdateAccess_FullMethodName,
+		FullMethod: Stats_GetAccessTrends_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).UpdateAccess(ctx, req.(*UpdateAccessReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Stats_UpdateStorageCount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateResourceReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(StatsServer).UpdateStorageCount(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Stats_UpdateStorageCount_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StatsServer).UpdateStorageCount(ctx, req.(*UpdateResourceReq))
+		return srv.(StatsServer).GetAccessTrends(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -249,10 +181,6 @@ var Stats_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*StatsServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GetAccessTrends",
-			Handler:    _Stats_GetAccessTrends_Handler,
-		},
-		{
 			MethodName: "GetHot",
 			Handler:    _Stats_GetHot_Handler,
 		},
@@ -261,12 +189,8 @@ var Stats_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Stats_UpdateHot_Handler,
 		},
 		{
-			MethodName: "UpdateAccess",
-			Handler:    _Stats_UpdateAccess_Handler,
-		},
-		{
-			MethodName: "UpdateStorageCount",
-			Handler:    _Stats_UpdateStorageCount_Handler,
+			MethodName: "GetAccessTrends",
+			Handler:    _Stats_GetAccessTrends_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

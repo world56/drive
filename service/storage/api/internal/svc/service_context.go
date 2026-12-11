@@ -13,7 +13,6 @@ import (
 	rabbitmq "common/rabbitmq"
 	"common/rdb"
 	"storage/api/internal/config"
-	storageclient "storage/rpc/client/storage"
 
 	"github.com/minio/minio-go/v7"
 	"github.com/redis/go-redis/v9"
@@ -22,12 +21,11 @@ import (
 )
 
 type ServiceContext struct {
-	Config     config.Config
-	Minio      *minio.Core
-	Redis      *redis.Client
-	RabbitMQ   *rabbitmq.Client
-	AssetRpc   resourceclient.Resource
-	StorageRpc storageclient.Storage
+	Config   config.Config
+	Minio    *minio.Core
+	Redis    *redis.Client
+	RabbitMQ *rabbitmq.Client
+	AssetRpc resourceclient.Resource
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -46,18 +44,18 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	mqCli, err := rabbitmq.Open(c.RabbitMqUrl, "storage", []rabbitmq.Binding{
 		{Kind: "direct", Exchange: "resource", Queue: "resource-upload", RoutingKey: "resource-upload"},
 		{Kind: "direct", Exchange: "resource", Queue: "resource-remove", RoutingKey: "resource-remove"},
+		{Kind: "direct", Exchange: "resource", Queue: "resource-count", RoutingKey: "resource-count"},
+		{Kind: "direct", Exchange: "log", Queue: "log-create", RoutingKey: "log-create"},
 	})
 	logx.Must(err)
 
 	assetCli := zrpc.MustNewClient(c.AssetRpc, zrpc.WithUnaryClientInterceptor(interceptorclient.UnaryUser))
-	storageCli := zrpc.MustNewClient(c.StorageRpc, zrpc.WithUnaryClientInterceptor(interceptorclient.UnaryUser))
 
 	return &ServiceContext{
-		Config:     c,
-		RabbitMQ:   mqCli,
-		Redis:      redisCli,
-		Minio:      minioCore,
-		AssetRpc:   resourceclient.NewResource(assetCli),
-		StorageRpc: storageclient.NewStorage(storageCli),
+		Config:   c,
+		RabbitMQ: mqCli,
+		Redis:    redisCli,
+		Minio:    minioCore,
+		AssetRpc: resourceclient.NewResource(assetCli),
 	}
 }

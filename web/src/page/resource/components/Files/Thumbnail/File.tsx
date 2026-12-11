@@ -2,8 +2,8 @@ import { Tooltip } from "antd";
 import { useStore } from "@/hooks";
 import { filesize } from "filesize";
 import styles from "./index.module.sass";
-import ResourceIcon from "@/components/Resource/Icon";
 import { HeartFilled, CheckCircleTwoTone } from "@ant-design/icons";
+import ResourceIcon, { showImageThumbnail } from "@/components/Resource/Icon";
 
 import { ENUM_RESOURCE } from "@/enum/resource";
 import { CONSTANT_RESOURCE } from "@/constant/resource";
@@ -29,10 +29,11 @@ const File = ({
   const { selects } = useStore("resource");
   const { id, name, type, size, count, fullName, suffix, favorite, objectName } =
     rows[rowIndex][columnIndex];
-  const IS_IMAGE = type === ENUM_RESOURCE.TYPE.IMAGE;
   const IS_FOLDER = type === ENUM_RESOURCE.TYPE.FOLDER;
   const IS_FAVORITE = favorite === ENUM_RESOURCE.FAVORITE.ENABLE;
   const checked = selects[id];
+  const path = `${API_PROXY_STORAGE_URL}${objectName}`;
+  const showThumb = showImageThumbnail({ path, size, suffix });
 
   return (
     <div style={style}>
@@ -46,9 +47,10 @@ const File = ({
         <span>
           <ResourceIcon
             type={type}
+            size={size}
             suffix={suffix}
-            path={`${API_PROXY_STORAGE_URL}${objectName}`}
-            width={IS_FOLDER ? 60 : IS_IMAGE ? "100%" : 52}
+            path={path}
+            width={IS_FOLDER ? 60 : showThumb ? "100%" : 52}
           />
         </span>
         <p>{name}</p>

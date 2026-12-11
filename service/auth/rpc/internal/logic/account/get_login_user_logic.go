@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"strconv"
-	"time"
 
 	"auth/rpc/internal/svc"
 	"auth/rpc/pb"
@@ -43,9 +42,7 @@ func (l *GetLoginUserLogic) GetLoginUser(in *pb.LoginUserReq) (*pb.GetLoginUserR
 		return nil, errors.New("Failed to acquire a character")
 	}
 
-	pubCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
-	l.svcCtx.RabbitMQ.Publish(pubCtx, rabbitmq.PublishOptions{
+	l.svcCtx.RabbitMQ.Publish(l.ctx, rabbitmq.PublishOptions{
 		Exchange:    "stats",
 		RoutingKey:  "stats-access",
 		ContentType: "application/protobuf",

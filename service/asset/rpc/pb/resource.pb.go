@@ -34,7 +34,6 @@ type ResourceInfo struct {
 	Remark        *string                `protobuf:"bytes,8,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	Count         *int64                 `protobuf:"varint,9,opt,name=count,proto3,oneof" json:"count,omitempty"`
 	CreatorId     string                 `protobuf:"bytes,10,opt,name=creator_id,json=creatorId,proto3" json:"creator_id,omitempty"`
-	CreatorName   *string                `protobuf:"bytes,11,opt,name=creator_name,json=creatorName,proto3,oneof" json:"creator_name,omitempty"`
 	CreateTime    string                 `protobuf:"bytes,12,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	ObjectName    *string                `protobuf:"bytes,13,opt,name=object_name,json=objectName,proto3,oneof" json:"object_name,omitempty"`
 	Favorite      *int32                 `protobuf:"varint,14,opt,name=favorite,proto3,oneof" json:"favorite,omitempty"`
@@ -139,13 +138,6 @@ func (x *ResourceInfo) GetCount() int64 {
 func (x *ResourceInfo) GetCreatorId() string {
 	if x != nil {
 		return x.CreatorId
-	}
-	return ""
-}
-
-func (x *ResourceInfo) GetCreatorName() string {
-	if x != nil && x.CreatorName != nil {
-		return *x.CreatorName
 	}
 	return ""
 }
@@ -846,7 +838,7 @@ var File_resource_proto protoreflect.FileDescriptor
 
 const file_resource_proto_rawDesc = "" +
 	"\n" +
-	"\x0eresource.proto\x12\x05asset\x1a\x1bgoogle/protobuf/empty.proto\"\xb8\x04\n" +
+	"\x0eresource.proto\x12\x05asset\x1a\x1bgoogle/protobuf/empty.proto\"\xff\x03\n" +
 	"\fResourceInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
@@ -859,20 +851,18 @@ const file_resource_proto_rawDesc = "" +
 	"\x05count\x18\t \x01(\x03H\x03R\x05count\x88\x01\x01\x12\x1d\n" +
 	"\n" +
 	"creator_id\x18\n" +
-	" \x01(\tR\tcreatorId\x12&\n" +
-	"\fcreator_name\x18\v \x01(\tH\x04R\vcreatorName\x88\x01\x01\x12\x1f\n" +
+	" \x01(\tR\tcreatorId\x12\x1f\n" +
 	"\vcreate_time\x18\f \x01(\tR\n" +
 	"createTime\x12$\n" +
-	"\vobject_name\x18\r \x01(\tH\x05R\n" +
+	"\vobject_name\x18\r \x01(\tH\x04R\n" +
 	"objectName\x88\x01\x01\x12\x1f\n" +
-	"\bfavorite\x18\x0e \x01(\x05H\x06R\bfavorite\x88\x01\x01\x12*\n" +
-	"\x0edownload_count\x18\x0f \x01(\x03H\aR\rdownloadCount\x88\x01\x01B\t\n" +
+	"\bfavorite\x18\x0e \x01(\x05H\x05R\bfavorite\x88\x01\x01\x12*\n" +
+	"\x0edownload_count\x18\x0f \x01(\x03H\x06R\rdownloadCount\x88\x01\x01B\t\n" +
 	"\a_suffixB\f\n" +
 	"\n" +
 	"_parent_idB\t\n" +
 	"\a_remarkB\b\n" +
-	"\x06_countB\x0f\n" +
-	"\r_creator_nameB\x0e\n" +
+	"\x06_countB\x0e\n" +
 	"\f_object_nameB\v\n" +
 	"\t_favoriteB\x11\n" +
 	"\x0f_download_count\"\xb3\x01\n" +

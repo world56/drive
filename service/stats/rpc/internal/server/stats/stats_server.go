@@ -38,13 +38,3 @@ func (s *StatsServer) UpdateHot(ctx context.Context, in *pb.UpdateHotReq) (*empt
 	l := statslogic.NewUpdateHotLogic(ctx, s.svcCtx)
 	return l.UpdateHot(in)
 }
-
-func (s *StatsServer) UpdateAccess(ctx context.Context, in *pb.UpdateAccessReq) (*emptypb.Empty, error) {
-	l := statslogic.NewUpdateAccessLogic(ctx, s.svcCtx)
-	return l.UpdateAccess(in)
-}
-
-func (s *StatsServer) UpdateStorageCount(ctx context.Context, in *pb.UpdateResourceReq) (*emptypb.Empty, error) {
-	l := statslogic.NewUpdateStorageCountLogic(ctx, s.svcCtx)
-	return l.UpdateStorageCount(in)
-}

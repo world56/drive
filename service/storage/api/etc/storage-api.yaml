@@ -12,11 +12,6 @@ AssetRpc:
     - 127.0.0.1:2021
   NonBlock: true
 
-StorageRpc:
-  Endpoints:
-    - 127.0.0.1:8081
-  NonBlock: true
-
 MINIO_ADDR: "${MINIO_ADDR}"
 MINIO_BUCKET: drive
 MINIO_ACCESS_KEY: "${MINIO_ACCESS_KEY}"
